@@ -376,6 +376,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .annual-year{text-align:center;font-size:12px;color:#425348}.annual-pair{display:flex;gap:6px;justify-content:center;border-bottom:1px solid #d9e2d9;padding-bottom:7px;margin-bottom:8px}
 .annual-bar{flex:1;max-width:68px;font-size:10px;display:grid;gap:5px;color:#55735d}.annual-bar span{white-space:nowrap;font-weight:600}.annual-bar small{color:#89938a}.annual-track{height:125px;display:flex;align-items:flex-end;justify-content:center;background:#f7f9f6}.annual-track i{background:#6f9376;width:65%;display:block}.annual-bar.perf .annual-track i{background:#b6a074}.annual-track i.annual-missing{background:transparent;border-bottom:1px dashed #b9c4ba;height:1px}.annual-bar.perf{color:#947b49}
 @media(max-width:650px){.lab-nav button{font-size:12px;padding:13px 10px}.lab-subnav button{padding:10px 9px}.annual-fee{padding:14px}.annual-summary>div{padding:10px}.annual-summary strong{font-size:23px}}
+.fee-dist-chart{display:grid;grid-template-columns:repeat(7,minmax(65px,1fr));gap:12px;overflow:auto;padding:12px 0 6px}.fee-dist-col{display:grid;text-align:center;gap:5px;font-size:12px;color:#49634e}.fee-dist-col small{font-size:10px;white-space:nowrap}.fee-dist-track{height:120px;background:#f3f6f2;border-bottom:1px solid #ccd8cc;display:flex;align-items:flex-end;justify-content:center}.fee-dist-track i{display:block;width:65%;background:#709277}.lab-subnav{flex-wrap:wrap}.lab-nav button{font-size:14px}.fee-analytics .topline{margin-top:12px}
 </style></head><body>
 <header id="proposal-header"><div class="lab-inner">
 <div class="lab-top"><span class="lab-brand">IB INTELLIGENCE / ECM</span><span id="sync" class="meta">데이터 확인 중</span></div>
@@ -396,20 +397,20 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   </ol>
 </div><section><div class="topline"><div><h2 class="section-heading"><span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#fff"/><circle cx="15" cy="17" r="2" fill="#fff"/></svg></span><span>조건 조정</span></h2><div class="sectionhint">조건을 선택해 IPO를 추린 뒤, 원하는 기업을 직접 추가·제외할 수 있습니다.</div></div><div class="headactions"><span class="pill">계약상 수수료율 기준</span><button class="btn" id="reset">조건 초기화</button></div></div>
 <div class="filters">
-<div class="field" id="marketField" hidden><label for="market">상장시장</label><select id="market"><option value="">전체 시장</option><option>코스닥</option><option>코스피</option></select></div>
+<div class="field" id="marketField"><label for="market">상장시장</label><select id="market"><option value="">전체 시장</option><option>코스닥</option><option>코스피</option></select></div>
 <div class="field"><label for="track">상장트랙</label><select id="track"><option value="">전체 트랙</option></select></div>
 <div class="field"><label for="industry">주요업종</label><select id="industry"><option value="">전체 업종</option></select></div>
 
 <div class="field"><label for="dateFrom">상장일 범위</label><div class="range date-range"><input id="dateFrom" type="date" min="2020-01-01" aria-label="상장일 시작 날짜"><span>~</span><input id="dateTo" type="date" min="2020-01-01" aria-label="상장일 종료 날짜"></div></div>
 <div class="field"><label for="amountMin">공모금액 범위 (억원)</label><div class="range"><input id="amountMin" type="number" min="0" step="10" placeholder="최소"><span>~</span><input id="amountMax" type="number" min="0" step="10" placeholder="최대"></div></div>
-<div class="field"><label for="capMin">상장 시가총액 범위 (억원)</label><div class="range"><input id="capMin" type="number" min="0" placeholder="최소"><span>~</span><input id="capMax" type="number" min="0" placeholder="최대"></div></div><div class="field searchwide"><label for="search">기업명·주관사 검색</label><input id="search" placeholder="회사명 또는 대표주관사를 입력하세요"></div>
+<div class="field"><label for="capMin">상장 시가총액 범위 (억원)</label><div class="range"><input id="capMin" type="number" min="0" placeholder="최소"><span>~</span><input id="capMax" type="number" min="0" placeholder="최대"></div></div><div class="field"><label for="underwriter">주관사</label><select id="underwriter"><option value="">전체 주관사</option></select></div><div class="field searchwide"><label for="search">기업명·주관사 검색</label><input id="search" placeholder="회사명 또는 대표주관사를 입력하세요"></div>
 </div>
 <div class="selection-tools" aria-label="IPO 비교기업 직접 조정">
   <div class="selection-head"><strong>비교기업 직접 조정</strong><span id="selectionSummary">조건 후보 0건 · 최종 비교기업 0건</span></div>
   <p class="selection-help">조건에 맞는 기업은 자동으로 포함됩니다. 아래에서 특정 IPO를 <strong>추가</strong>하거나, 최종 목록에서 <strong>제외</strong>해 비교기업을 직접 구성해 보세요. 추가·제외한 결과가 평균과 CSV에 그대로 반영됩니다.</p>
   <div class="selection-actions">
     <div class="selection-search-field">
-      <label for="companyPicker">기업 추가 검색 <span>(선택한 시장의 검증 DB에서 검색)</span></label>
+      <label for="companyPicker">기업 추가 검색 <span>(전체 검증 DB에서 검색)</span></label>
       <input id="companyPicker" type="search" placeholder="예: HD현대 · 기업명으로 검색" autocomplete="off">
     </div>
     <div class="selection-buttons">
@@ -421,10 +422,11 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   <div id="selectionEdits" class="selection-edits" aria-live="polite"></div>
 </div>
 </section>
-<div class="result-heading"><h2 class="section-heading"><span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>평균 수수료 산정</span></h2><p class="sectionhint">조건으로 추리고 직접 조정한 최종 비교기업을 기준으로 기본·성과수수료율을 각각 계산합니다.</p></div>
-<div class="stats"><div class="metric"><span>평균 기본수수료율</span><strong id="baseMean" class="empty">—</strong><small id="baseSample">산출 가능한 IPO 0건</small></div>
+<div class="result-heading" id="feeResultHeading"><h2 class="section-heading"><span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span>평균 수수료 산정</span></h2><p class="sectionhint">조건으로 추리고 직접 조정한 최종 비교기업을 기준으로 기본·성과수수료율을 각각 계산합니다.</p></div>
+<div class="stats" id="feeStats"><div class="metric"><span>평균 기본수수료율</span><strong id="baseMean" class="empty">—</strong><small id="baseSample">산출 가능한 IPO 0건</small></div>
 <div class="metric"><span>평균 성과수수료 상한</span><strong id="perfMean" class="empty">—</strong><small id="perfSample">산출 가능한 IPO 0건 · 실제 지급률과 다름</small></div>
 </div>
+<section id="feeAnalytics"><div class="topline"><div><h2>조건별 수수료 비교</h2><p class="sectionhint">최종 비교기업의 분류별 단순평균</p></div><div class="headactions"><label for="feeGroup">분류 기준</label><select id="feeGroup"><option value="market">상장시장</option><option value="amount">공모금액</option><option value="cap">시가총액</option><option value="track">상장트랙</option><option value="industry">업종</option><option value="underwriter">주관사</option></select></div></div><div class="tablewrap"><table><thead><tr><th>구분</th><th>기업 수</th><th>평균 기본수수료율 (표본 수)</th><th>평균 성과수수료 상한 (표본 수)</th></tr></thead><tbody id="feeGroupRows"></tbody></table></div><p class="sectionhint">복수 주관사는 각각 집계하므로 주관사별 건수 합계가 전체 기업 수와 다를 수 있습니다.</p><div class="topline"><div><h2>수수료율 분포</h2><p class="sectionhint">구간별 기업 수 · 검증 완료 요율만 포함</p></div><select id="feeDistType" aria-label="수수료율 종류"><option value="base_fee_pct">기본수수료율</option><option value="performance_fee_cap_pct">성과수수료 상한</option></select></div><p id="feeDistSummary" class="sectionhint"></p><div id="feeDistChart" class="fee-dist-chart"></div></section>
 <section><div class="topline"><div><h2 class="section-heading"><span class="section-icon"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></span><span>산출 대상 IPO 리스트</span></h2><p class="sectionhint">최종 비교기업 목록입니다. 기업을 제외하거나 추가하면 평균과 CSV 다운로드 결과도 함께 바뀝니다.</p></div><div class="headactions"><span id="numRecords" class="pill">0건</span><button class="btn primary" id="download">IPO 목록 다운로드 (CSV)</button></div></div>
 <div class="tablewrap"><table><thead><tr><th>회사명</th><th>상장일</th><th>상장시장</th><th>상장트랙</th><th>주요업종</th><th>대표주관사</th><th>공모금액(억원)</th><th>상장 시가총액(억원)</th><th>기본수수료</th><th>성과상한</th><th>DART</th><th>비교 조정</th></tr></thead><tbody id="tbody"><tr><td colspan="12" style="text-align:center;color:#71839e;padding:35px">데이터를 불러오는 중입니다.</td></tr></tbody></table></div>
 <div class="tablefoot"><span id="pageinfo">—</span><div class="pager"><button id="prev" disabled>이전</button><button id="next" disabled>다음</button></div></div>
@@ -453,7 +455,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 var approved=[],all=[],candidates=[],filtered=[],page=1,perPage=15,updated=null;
 var manualAdded=new Set(),manualExcluded=new Set();
 var el=function(x){return document.getElementById(x)};
-var controls=["market","track","industry","dateFrom","dateTo","amountMin","amountMax","capMin","capMax","search"];var marketScope="";
+var controls=["market","track","industry","underwriter","dateFrom","dateTo","amountMin","amountMax","capMin","capMax","search"];var feeMode="list";var marketScope="";
 function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function number(x){if(x===null||x===undefined||String(x).trim()==="")return null;var n=Number(String(x).replace(/,/g,""));return Number.isFinite(n)?n:null}
 function format(x){return x===null?"—":x.toLocaleString("ko-KR",{maximumFractionDigits:2})}
@@ -462,16 +464,17 @@ function validRate(x){var n=number(x);return n!==null&&n>=0&&n<=20?n:null}
 function avg(items,key){var vals=items.map(function(r){return validRate(r[key])}).filter(function(x){return x!==null});return vals.length?vals.reduce(function(a,b){return a+b},0)/vals.length:null}
 function options(id,values){var target=el(id),current=target.value;target.innerHTML='<option value="">전체 '+(id==="industry"?"업종":"트랙")+"</option>"+values.map(function(v){return '<option value="'+safe(v)+'">'+safe(v)+'</option>'}).join("");target.value=values.indexOf(current)>=0?current:""}
 function scopeRows(){return all.filter(function(r){return !marketScope||r.market===marketScope})}
+function brokers(r){return Array.from(new Set([r.lead_underwriter_1,r.lead_underwriter_2].filter(Boolean).map(function(v){return String(v).trim().replace(/\(주\)|㈜/g,"").trim()})))}
 function cap(r){return number(r.listing_market_cap_100m)}
 function trackGroup(r){var t=String(r.listing_track||"").trim();if(!t||/미확인|검증필요|확인 필요/.test(t))return "미확인";if(/기술특례|기술평가특례|기술성장특례/.test(t))return "기술특례";if(/^(일반|일반상장|일반공모|공모)$/.test(t))return "일반";return t}
-function initFilters(){var rows=scopeRows();options("track",Array.from(new Set((marketScope==="코스닥"?["일반","기술특례","미확인"]:[]).concat(rows.map(trackGroup)).filter(Boolean))).sort());options("industry",Array.from(new Set(rows.map(function(r){return r.industry}).filter(Boolean))).sort());}
+function initFilters(){var rows=scopeRows();options("track",Array.from(new Set(["일반","기술특례","미확인"].concat(rows.map(trackGroup)).filter(Boolean))).sort());options("industry",Array.from(new Set(rows.map(function(r){return r.industry}).filter(Boolean))).sort());var b=el("underwriter"),current=b.value,vals=Array.from(new Set(rows.flatMap(brokers))).sort();b.innerHTML='<option value="">전체 주관사</option>'+vals.map(function(v){return '<option value="'+safe(v)+'">'+safe(v)+'</option>'}).join("");b.value=vals.includes(current)?current:"";}
 function companyKey(r){return String(r.stock_code||r.company_name||"")+"|"+String(r.listing_date||"")}
 function matchesCriteria(r){
 var dateFrom=el("dateFrom").value,dateTo=el("dateTo").value,min=number(el("amountMin").value),max=number(el("amountMax").value),search=el("search").value.trim().toLowerCase();
 var listed=String(r.listing_date||"").trim().replace(/\./g,"-").replace(/\//g,"-"),amt=number(r.offering_amount_100m);
 if(el("market").value&&r.market!==el("market").value)return false;
 if(el("track").value&&trackGroup(r)!==el("track").value)return false;
-if(el("industry").value&&r.industry!==el("industry").value)return false;
+if(el("industry").value&&r.industry!==el("industry").value)return false;if(el("underwriter").value&&!brokers(r).includes(el("underwriter").value))return false;
 if(dateFrom&&(!listed||listed<dateFrom))return false;
 if(dateTo&&(!listed||listed>dateTo))return false;
 if(min!==null&&(amt===null||amt<min))return false;
@@ -506,9 +509,20 @@ var candidateKeys=new Set(candidates.map(companyKey));
 filtered=scopeRows().filter(function(r){var k=companyKey(r);return (candidateKeys.has(k)||manualAdded.has(k))&&!manualExcluded.has(k)});
 page=1;
 document.querySelectorAll(".market-tab").forEach(function(btn){btn.classList.toggle("active",btn.getAttribute("data-market")===el("market").value)});
-render();renderCompanyPicker();renderSelectionEdits();
+render();renderCompanyPicker();renderSelectionEdits();el("annualFee").hidden=feeMode!=="analysis"||el("market").value!=="코스피";
 }
-function render(){var base=avg(filtered,"base_fee_pct"),perf=avg(filtered,"performance_fee_cap_pct");
+function renderFeeAnalytics(){
+var key=el("feeGroup").value,m=new Map();
+function bucket(v,limits){if(v===null)return "미확인";for(var i=0;i<limits.length;i++){if(v<limits[i])return i?format(limits[i-1])+"억 이상 ~ "+format(limits[i])+"억 미만":format(limits[i])+"억 미만"}return format(limits[limits.length-1])+"억 이상"}
+filtered.forEach(function(r){var keys=key==="market"?[r.market]:key==="amount"?[bucket(number(r.offering_amount_100m),[100,300,500,1000,3000])]:key==="cap"?[bucket(cap(r),[1000,3000,5000,10000,50000])]:key==="track"?[trackGroup(r)]:key==="industry"?[r.industry]:brokers(r);if(!keys.length)keys=["미확인"];keys.forEach(function(k){k=k||"미확인";if(!m.has(k))m.set(k,[]);m.get(k).push(r)})});
+function meanLabel(rows,k){var a=avg(rows,k),n=rows.filter(function(r){return validRate(r[k])!==null}).length;return a===null?"— (0건)":a.toFixed(2)+"% ("+n+"건)"}
+el("feeGroupRows").innerHTML=Array.from(m.entries()).sort(function(a,b){return b[1].length-a[1].length||a[0].localeCompare(b[0],"ko")}).map(function(x){return '<tr><td>'+safe(x[0])+'</td><td>'+x[1].length+'</td><td>'+meanLabel(x[1],"base_fee_pct")+'</td><td>'+meanLabel(x[1],"performance_fee_cap_pct")+'</td></tr>'}).join("")||'<tr><td colspan="4">분석 가능한 기업이 없습니다.</td></tr>';
+var field=el("feeDistType").value,vals=filtered.map(function(r){return validRate(r[field])}).filter(function(v){return v!==null}).sort(function(a,b){return a-b}),bins=[0,1,2,3,4,5,6,Infinity],counts=bins.slice(0,-1).map(function(v,i){return vals.filter(function(x){return x>=v&&x<bins[i+1]}).length}),max=Math.max(1,...counts),n=vals.length,median=n?(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2:null;
+el("feeDistSummary").textContent=n?"확인 "+n+"개사 · 미확인 "+(filtered.length-n)+"개사 · 중앙값 "+median.toFixed(2)+"% · 최소 "+vals[0].toFixed(2)+"% · 최대 "+vals[n-1].toFixed(2)+"%":"확인된 수수료율이 없습니다. 미확인 값은 0%로 계산하지 않습니다.";
+el("feeDistChart").innerHTML=n?counts.map(function(c,i){return '<div class="fee-dist-col"><strong>'+c+'건</strong><div class="fee-dist-track"><i style="height:'+c/max*100+'%"></i></div><small>'+bins[i]+(i===counts.length-1?'% 이상':'~'+bins[i+1]+'% 미만')+'</small></div>'}).join(""):"";
+}
+el("feeGroup").addEventListener("change",renderFeeAnalytics);el("feeDistType").addEventListener("change",renderFeeAnalytics);
+function render(){var base=avg(filtered,"base_fee_pct"),perf=avg(filtered,"performance_fee_cap_pct");renderFeeAnalytics();
 var baseCount=filtered.filter(function(r){return validRate(r.base_fee_pct)!==null}).length;
 var perfCount=filtered.filter(function(r){return validRate(r.performance_fee_cap_pct)!==null}).length;
 el("baseMean").textContent=base===null?"—":base.toFixed(2)+"%";el("perfMean").textContent=perf===null?"—":perf.toFixed(2)+"%";
@@ -567,7 +581,7 @@ el("annualSummary").innerHTML='<div><small>5개년 평균 기본수수료율</sm
 function bar(v,n,cls){return '<div class="annual-bar '+cls+'"><span>'+(v===null?"미확인":v.toFixed(2)+"%")+'</span><div class="annual-track">'+(v===null?'<i class="annual-missing"></i>':'<i style="height:'+Math.max(0,v/max*100)+'%"></i>')+'</div><small>'+n+'건</small></div>'}
 el("annualChart").innerHTML='<div class="annual-legend"><span>■ 기본수수료율</span><span>■ 성과수수료 상한</span></div><div class="annual-years">'+stats.map(function(s){return '<div class="annual-year"><div class="annual-pair">'+bar(s.base,s.bn,"base")+bar(s.perf,s.pn,"perf")+'</div><strong>'+s.year+(s.year===end?" YTD":"")+'</strong></div>'}).join("")+'</div>';
 }
-if(typeof window!=="undefined"){window.setFeeMarket=function(m){if(marketScope!==m){marketScope=m;controls.forEach(function(id){el(id).value=""});el("market").value=m;manualAdded.clear();manualExcluded.clear();el("companyPicker").value="";initFilters();filter()}el("annualFee").hidden=m!=="코스피";el("feeMarketTitle").textContent=m==="코스피"?"유가증권시장 수수료":"코스닥시장 수수료";};}
+window.setFeeView=function(mode){feeMode=mode;el("feeMarketTitle").textContent=mode==="list"?"IPO 인수수수료 목록":"IPO 인수수수료 분석";["feeResultHeading","feeStats","feeAnalytics"].forEach(function(id){el(id).hidden=mode!=="analysis"});el("annualFee").hidden=mode!=="analysis"||el("market").value!=="코스피";};
 fetch("data.json",{cache:"no-store"}).then(function(response){
 if(!response.ok)throw new Error("data.json HTTP "+response.status);
 return response.json();
@@ -602,25 +616,20 @@ el("pendingBody").innerHTML='<tr><td colspan="6">'+safe(e.message)+'</td></tr>';
 <script>
 (function(){
 "use strict";
-var groups=[
-{id:"market",label:"IPO 시장 동향",en:"IPO MARKET",items:["신규상장 추이","심사 승인율","수요예측 및 청약 경쟁률","공모가 확정 동향","의무보유확약 비율","상장 후 투자 성과"],desc:["기간·시장·상장유형별 신규상장 건수 및 공모금액","전체 및 기술특례상장 심사 청구·승인·미승인·철회와 승인율","기간별 평균 기관 수요예측 및 일반청약 경쟁률","밴드 상단 초과·상단·밴드 내·하단·하단 미만 비중","신청·배정 기준 확약 비율 및 기간별 분포","상장일·1개월·3개월·6개월 평균 수익률"]},
-{id:"hana",label:"하나증권 IPO 수행 실적",en:"HANA IPO TRACK RECORD",items:["신규상장 추이","심사 승인율"],desc:["회사명·상장일·시장·업종·상장유형·주관 형태·공모금액 등 개별 IPO 수행 내역","하나증권 주관 IPO의 심사 결과 및 승인율"]},
-{id:"fees",label:"IPO 수수료 통계",en:"IPO FEES",items:["유가증권 수수료","코스닥 수수료"],desc:[]}
-];
+var groups=[{"id":"hana","label":"하나증권 IPO 수행 실적","en":"HANA IPO TRACK RECORD","items":["IPO 신규상장 개요","IPO 주요 딜 구조","IPO 상장 후 수익률"],"desc":["당사 IPO 수행 기업별 상장일·시장·업종·상장트랙·주관 역할·공모금액 및 시가총액","당사 주요 IPO의 공모구조·공모가·수요예측·청약·주관사 구성 등 공개 사례","당사 수행 IPO의 상장일·1개월·3개월·6개월·1년 수익률"]},{"id":"market","label":"IPO 시장 개요","en":"IPO MARKET OVERVIEW","items":["공모금액","신규상장 건수","심사기간 및 심사승인율","리그테이블","수요예측 및 청약 경쟁률","공모가 확정 동향","의무보유확약 비율","상장 후 수익률"],"desc":["연도·시장·상장트랙별 공모금액","연도·시장·상장트랙별 신규상장 건수","평균 예비심사 소요기간 및 승인·미승인·철회 결과","주관사별 주관 건수 및 인수금액·시장점유율","기관 수요예측 및 일반청약 경쟁률 추이","희망공모가 밴드 대비 확정 위치별 비중","확약 신청·배정 비율 및 기간별 분포","상장일 및 1·3·6개월·1년 수익률 추이와 분포"]},{"id":"cases","label":"IPO 케이스 스터디","en":"IPO CASE STUDY","items":["밸류에이션","공모 지표 분석","투자위험"],"desc":["과거 IPO의 공모 할인율, 적용 방법론 및 배수 조회","유사기업의 공모금액·시가총액·공모구조·경쟁률·확약 및 수익률 비교","공시된 증권신고서의 투자위험 항목 조회 및 원문 연결"]},{"id":"fees","label":"인수수수료","en":"UNDERWRITING FEES","items":["딜 리스트업","조건별 수수료 분석"],"desc":[]}];
 var nav=document.getElementById("lab-nav"),sub=document.getElementById("lab-subnav"),other=document.getElementById("lab-other"),fee=document.getElementById("fee-panel");
 function show(id,index,write){
-var g=groups.find(function(x){return x.id===id})||groups[2];
-index=Number.isInteger(index)&&index>=0&&index<g.items.length?index:0;
+var g=groups.find(function(x){return x.id===id})||groups[0];index=Number.isInteger(index)&&index>=0&&index<g.items.length?index:0;
 nav.innerHTML=groups.map(function(x){return '<button type="button" data-group="'+x.id+'" class="'+(x.id===g.id?'active':'')+'"'+(x.id===g.id?' aria-current="page"':'')+'>'+x.label+'</button>'}).join("");
 sub.innerHTML=g.items.map(function(x,i){return '<button type="button" data-sub="'+i+'" class="'+(i===index?'active':'')+'"'+(i===index?' aria-current="page"':'')+'>'+x+'</button>'}).join("");
 var isFee=g.id==="fees";fee.hidden=!isFee;other.hidden=isFee;
-if(isFee){window.setFeeMarket(index===0?"코스피":"코스닥")}
+if(isFee){window.setFeeView(index===0?"list":"analysis")}
 else{other.innerHTML='<div class="lab-section-label">'+g.en+'</div><h2>'+g.items[index]+'</h2><p class="lab-desc">'+g.desc[index]+'</p><div class="lab-empty"><strong>데이터 준비 중</strong><p>IPO 통합 DB의 해당 데이터가 연결되면 통계 및 상세 목록이 표시됩니다.</p></div>'}
 if(write)history.replaceState(null,"","#"+g.id+"/"+index);
 }
 nav.addEventListener("click",function(e){var b=e.target.closest("[data-group]");if(b)show(b.dataset.group,0,true)});
 sub.addEventListener("click",function(e){var b=e.target.closest("[data-sub]"),a=nav.querySelector(".active");if(b&&a)show(a.dataset.group,Number(b.dataset.sub),true)});
-function fromHash(){var p=location.hash.slice(1).split("/");show(p[0]||"market",Number(p[1]||0),false)}
+function fromHash(){var p=location.hash.slice(1).split("/");show(p[0]||"hana",Number(p[1]||0),false)}
 window.addEventListener("hashchange",fromHash);fromHash();
 })();
 </script></body><!-- Deployment verified against GitHub Pages configuration -->
