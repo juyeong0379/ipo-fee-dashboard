@@ -160,7 +160,11 @@
       "review_note": "",
       "industry_group": "금융·지주",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "은행 및 저축기관",
+      "lead_underwriter_short": "NH, 삼성",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "신한"
     },
     {
       "company_name": "티엠씨",
@@ -198,7 +202,11 @@
       "review_note": "",
       "industry_group": "전기장비·2차전지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "선박용케이블, 해양용케이블, 전력용케이블, 광케이블 등",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "명인제약",
@@ -236,7 +244,11 @@
       "review_note": "",
       "industry_group": "바이오·제약",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "신경정신계열, 구강계열 완제의약품",
+      "lead_underwriter_short": "KB",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "대한조선",
@@ -277,7 +289,11 @@
       "review_note": "",
       "industry_group": "자동차·운송장비",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "선박 및 보트 건조업",
+      "lead_underwriter_short": "KB, NH",
+      "co_underwriter_short": "신영",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "달바글로벌",
@@ -313,9 +329,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "화학·소재",
+      "industry_group": "소비재·유통",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "기초 화장품, 건강기능식품 등",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "씨케이솔루션",
@@ -353,7 +373,11 @@
       "review_note": "",
       "industry_group": "서비스·기타",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "드라이룸/클린룸 등 건물용 기계, 장비 설치 공사업",
+      "lead_underwriter_short": "NH",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "서울보증보험",
@@ -392,7 +416,11 @@
       "review_note": "",
       "industry_group": "금융·지주",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "보증보험, 신용보험 등",
+      "lead_underwriter_short": "미래, 삼성",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "LG씨엔에스",
@@ -440,7 +468,11 @@
       "review_note": "",
       "industry_group": "SW·IT서비스",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "컨설팅, 시스템 구축/운영, 토탈 아웃소싱 및 AI, 클라우드·스마트팩토리 등 IT신기술 기반의 DX사업",
+      "lead_underwriter_short": "KB, 메릴린치, 모간",
+      "co_underwriter_short": "미래, 신한, JP, 대신",
+      "other_underwriter_short": "NH, 하나"
     },
     {
       "company_name": "엠앤씨솔루션",
@@ -479,9 +511,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "기계·장비",
+      "industry_group": "방산",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "방위산업용 유압식/전기식 부품 및 시스템",
+      "lead_underwriter_short": "KB",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "삼성, 키움"
     },
     {
       "company_name": "더본코리아",
@@ -520,7 +556,11 @@
       "review_note": "계약상 성과 1.0% 기재, 인수대가에 반영된 성과 0%; 별도 지급 여부 미확인",
       "industry_group": "소비재·유통",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "프랜차이즈",
+      "lead_underwriter_short": "한투, NH",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "전진건설로봇",
@@ -558,7 +598,11 @@
       "review_note": "",
       "industry_group": "기계·장비",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "콘크리트 펌프카",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "산일전기",
@@ -598,7 +642,11 @@
       "review_note": "",
       "industry_group": "전기장비·2차전지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "유입, 몰드, 주상, 건식 변압기 등",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "삼성"
     },
     {
       "company_name": "시프트업",
@@ -638,9 +686,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "SW·IT서비스",
+      "industry_group": "미디어·콘텐츠",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "게임 소프트웨어",
+      "lead_underwriter_short": "한투, JP, NH",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "신한"
     },
     {
       "company_name": "HD현대마린솔루션",
@@ -686,7 +738,11 @@
       "review_note": "",
       "industry_group": "서비스·기타",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "AM(After Market) 솔루션, 친환경 Retrofit, 디지털 제어",
+      "lead_underwriter_short": "KB, UBS, JP",
+      "co_underwriter_short": "신한, 하나",
+      "other_underwriter_short": "대신, 삼성"
     },
     {
       "company_name": "에이피알",
@@ -724,9 +780,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "화학·소재",
+      "industry_group": "소비재·유통",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "화장품, 피부미용기기 등",
+      "lead_underwriter_short": "신한",
+      "co_underwriter_short": "하나",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "DS단석",
@@ -763,9 +823,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "화학·소재",
+      "industry_group": "에너지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "바이오에너지",
+      "lead_underwriter_short": "KB, NH",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "동인기연",
@@ -803,7 +867,11 @@
       "review_note": "",
       "industry_group": "소비재·유통",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "스포츠용품(등산용가방,골프백),금속압형제품,유아용품 제조,도소매,통신 판매/부동산 임대",
+      "lead_underwriter_short": "NH",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "에코프로머티",
@@ -845,7 +913,11 @@
       "review_note": "",
       "industry_group": "전기장비·2차전지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "배터리 양극재용 핵심소재 하이니켈 전구체",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "NH",
+      "other_underwriter_short": "하이"
     },
     {
       "company_name": "두산로보틱스",
@@ -893,7 +965,11 @@
       "review_note": "",
       "industry_group": "기계·장비",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "협동로봇",
+      "lead_underwriter_short": "한국, 미래",
+      "co_underwriter_short": "NH, KB, 크레디트",
+      "other_underwriter_short": "키움, 신영,하나, UBS"
     },
     {
       "company_name": "넥스틸",
@@ -931,7 +1007,11 @@
       "review_note": "",
       "industry_group": "화학·소재",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "OCTG Pipe, Line Pipe, Standard Pipe, 일반관",
+      "lead_underwriter_short": "하나",
+      "co_underwriter_short": "",
+      "other_underwriter_short": ""
     },
     {
       "company_name": "바이오노트",
@@ -971,9 +1051,13 @@
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
-      "industry_group": "바이오·제약",
+      "industry_group": "의료기기",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "Rapid 반제품 및 완제품, 동물용신속진단 키트",
+      "lead_underwriter_short": "NH, 한투",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "삼성, 신한"
     },
     {
       "company_name": "쏘카",
@@ -1015,7 +1099,11 @@
       "review_note": "",
       "industry_group": "서비스·기타",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "카셰어링, 모빌리티 플랫폼 등",
+      "lead_underwriter_short": "미래",
+      "co_underwriter_short": "삼성",
+      "other_underwriter_short": "유안타"
     },
     {
       "company_name": "수산인더스트리",
@@ -1055,7 +1143,11 @@
       "review_note": "",
       "industry_group": "건설·에너지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 미확인",
+      "main_products": "전력발전설비 정비 용역",
+      "lead_underwriter_short": "삼성",
+      "co_underwriter_short": "",
+      "other_underwriter_short": "미래"
     },
     {
       "company_name": "LG에너지솔루션",
@@ -1105,7 +1197,11 @@
       "review_note": "",
       "industry_group": "전기장비·2차전지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증",
+      "main_products": "2차전지 (소형,ESS,자동차전지)",
+      "lead_underwriter_short": "KB, 모간",
+      "co_underwriter_short": "대신, 신한, 골드만, 메릴린치, 씨티",
+      "other_underwriter_short": "미래, 신영, 하나, 하이"
     }
   ],
   "kospi_import": {
@@ -1116,5 +1212,5 @@
     "period": "2022-01-01~2026-11-30",
     "note": "사용자 확정 조사표 24개사 · 통계 전량 반영 · DART 독립 재검증 전"
   },
-  "industry_policy": "KSIC 업종명 기반 IPO 분석용 자체 대분류; 원본 업종명 보존. 참고 이미지의 분류명 기반이며 원 사이트의 정확한 매핑표는 미확보."
+  "industry_policy": "KSIC 업종명 및 주요제품 기반 IPO 분석용 자체 대분류; 원본 업종명과 주요제품 보존."
 }
