@@ -581,7 +581,7 @@ el("annualSummary").innerHTML='<div><small>5개년 평균 기본수수료율</sm
 function bar(v,n,cls){return '<div class="annual-bar '+cls+'"><span>'+(v===null?"미확인":v.toFixed(2)+"%")+'</span><div class="annual-track">'+(v===null?'<i class="annual-missing"></i>':'<i style="height:'+Math.max(0,v/max*100)+'%"></i>')+'</div><small>'+n+'건</small></div>'}
 el("annualChart").innerHTML='<div class="annual-legend"><span>■ 기본수수료율</span><span>■ 성과수수료 상한</span></div><div class="annual-years">'+stats.map(function(s){return '<div class="annual-year"><div class="annual-pair">'+bar(s.base,s.bn,"base")+bar(s.perf,s.pn,"perf")+'</div><strong>'+s.year+(s.year===end?" YTD":"")+'</strong></div>'}).join("")+'</div>';
 }
-window.setFeeView=function(mode){feeMode=mode;el("feeMarketTitle").textContent=mode==="list"?"IPO 인수수수료 목록":"IPO 인수수수료 분석";["feeResultHeading","feeStats","feeAnalytics"].forEach(function(id){el(id).hidden=mode!=="analysis"});el("annualFee").hidden=mode!=="analysis"||el("market").value!=="코스피";};
+if(typeof window!=="undefined")window.setFeeView=function(mode){feeMode=mode;el("feeMarketTitle").textContent=mode==="list"?"IPO 인수수수료 목록":"IPO 인수수수료 분석";["feeResultHeading","feeStats","feeAnalytics"].forEach(function(id){el(id).hidden=mode!=="analysis"});el("annualFee").hidden=mode!=="analysis"||el("market").value!=="코스피";};
 fetch("data.json",{cache:"no-store"}).then(function(response){
 if(!response.ok)throw new Error("data.json HTTP "+response.status);
 return response.json();
