@@ -679,14 +679,14 @@
       "other_effective_pct": 0.8,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20240424000217",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240424000217",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "서비스·기타",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "에이피알",
@@ -886,14 +886,14 @@
       "other_effective_pct": 1,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20230919000258",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230919000258",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "기계·장비",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "넥스틸",
@@ -1008,14 +1008,14 @@
       "other_effective_pct": 1.2,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20220809000312",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220809000312",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "서비스·기타",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "수산인더스트리",
@@ -1098,14 +1098,14 @@
       "other_effective_pct": 0.7,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20220114000401",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000401",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "전기장비·2차전지",
       "user_confirmed": true,
-      "disclosure_link_status": "접수번호 미확인"
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     }
   ],
   "kospi_import": {
