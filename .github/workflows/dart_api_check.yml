@@ -12,31 +12,37 @@ jobs:
     timeout-minutes: 3
     env:
       DART_API_KEY: ${{ secrets.DART_API_KEY }}
-      OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-      OPEN_DART_API_KEY: ${{ secrets.OPEN_DART_API_KEY }}
-      DART_KEY: ${{ secrets.DART_KEY }}
-      OPENDART_KEY: ${{ secrets.OPENDART_KEY }}
-      DART_CRTFC_KEY: ${{ secrets.DART_CRTFC_KEY }}
     steps:
-      - name: Check registered key without revealing it
+      - name: Check OpenDART network and API without logging credentials
         shell: bash
         run: |
           python - <<'PY'
-          import os, json, urllib.request, urllib.parse
-          names = ['DART_API_KEY','OPENDART_API_KEY','OPEN_DART_API_KEY','DART_KEY','OPENDART_KEY','DART_CRTFC_KEY']
-          present = [n for n in names if os.getenv(n)]
-          if not present:
-              print('No matching repository secret available.')
+          import os, json, urllib.request, urllib.parse, urllib.error, time, socket
+          key=os.environ.get('DART_API_KEY')
+          if not key:
+              print('Key unavailable')
               raise SystemExit(1)
-          for n in present:
+          print('Key available')
+          try:
+              socket.getaddrinfo('opendart.fss.or.kr',443)
+              print('DNS resolution succeeded')
+          except Exception as e:
+              print('DNS error:',type(e).__name__,getattr(e,'errno',None))
+          query=urllib.parse.urlencode({'crtfc_key':key,'bgn_de':'20261110','end_de':'20261110','pblntf_ty':'C','page_count':1})
+          url='https://opendart.fss.or.kr/api/list.json?'+query
+          for i in range(3):
               try:
-                  q=urllib.parse.urlencode({'crtfc_key':os.environ[n],'bgn_de':'20261110','end_de':'20261110','pblntf_ty':'C','page_count':1})
-                  with urllib.request.urlopen('https://opendart.fss.or.kr/api/list.json?'+q,timeout=20) as r:
-                      d=json.load(r)
-                  print(n, 'OpenDART status:', d.get('status'))
-                  if d.get('status') in ('000','013'):
-                      raise SystemExit(0)
+                  req=urllib.request.Request(url,headers={'User-Agent':'IPO disclosure research','Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=12) as r:
+                      data=json.load(r)
+                  print('OpenDART status:',data.get('status'))
+                  raise SystemExit(0 if data.get('status') in ('000','013') else 1)
+              except urllib.error.HTTPError as e:
+                  print('HTTP status:',e.code)
+              except urllib.error.URLError as e:
+                  print('Network reason:',type(e.reason).__name__,getattr(e.reason,'errno',None))
               except Exception as e:
-                  print(n,'Request failed:', type(e).__name__)
+                  print('Request failed:',type(e).__name__)
+              time.sleep(2)
           raise SystemExit(1)
           PY
