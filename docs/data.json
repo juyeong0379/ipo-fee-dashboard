@@ -153,13 +153,14 @@
       "other_effective_pct": 0.7,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20260212001569",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260212001569",
       "candidate_dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260212001569",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "금융·지주",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "티엠씨",
@@ -190,13 +191,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20251202000348",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251202000348",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "전기장비·2차전지",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "명인제약",
@@ -227,13 +229,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250917000210",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250917000210",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "바이오·제약",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "대한조선",
@@ -267,13 +270,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250721000031",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250721000031",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "자동차·운송장비",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "달바글로벌",
@@ -304,13 +308,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250508000634",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250508000634",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "화학·소재",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "씨케이솔루션",
@@ -341,13 +346,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250228005603",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250228005603",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "서비스·기타",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "서울보증보험",
@@ -379,13 +385,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250304000156",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250304000156",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "금융·지주",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "LG씨엔에스",
@@ -426,13 +433,14 @@
       "other_effective_pct": 0.8,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20250117000576",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250117000576",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "SW·IT서비스",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "엠앤씨솔루션",
@@ -466,13 +474,14 @@
       "other_effective_pct": 1,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20241204000168",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241204000168",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "기계·장비",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "더본코리아",
@@ -504,13 +513,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20241025000264",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241025000264",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "계약상 성과 1.0% 기재, 인수대가에 반영된 성과 0%; 별도 지급 여부 미확인",
       "industry_group": "소비재·유통",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "전진건설로봇",
@@ -547,7 +557,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "기계·장비",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "산일전기",
@@ -580,13 +591,14 @@
       "other_effective_pct": 2,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20240717000410",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240717000410",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "전기장비·2차전지",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "시프트업",
@@ -621,13 +633,14 @@
       "other_effective_pct": 1,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20240701000541",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240701000541",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "SW·IT서비스",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "HD현대마린솔루션",
@@ -672,7 +685,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "서비스·기타",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "에이피알",
@@ -705,13 +719,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20240213000787",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240213000787",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "화학·소재",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "DS단석",
@@ -749,7 +764,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "화학·소재",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "동인기연",
@@ -780,13 +796,14 @@
       "other_effective_pct": null,
       "source_type": "user_public_disclosure_transcription",
       "verification_scope": "정정 조사표 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
+      "dart_rcp_no": "20231108000361",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231108000361",
       "candidate_dart_url": "",
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "소비재·유통",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 확인; DART 원문 연결 응답 미검증"
     },
     {
       "company_name": "에코프로머티",
@@ -827,7 +844,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "전기장비·2차전지",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "두산로보틱스",
@@ -874,7 +892,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "기계·장비",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "넥스틸",
@@ -911,7 +930,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "화학·소재",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "바이오노트",
@@ -952,7 +972,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "바이오·제약",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "쏘카",
@@ -993,7 +1014,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "서비스·기타",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "수산인더스트리",
@@ -1032,7 +1054,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "건설·에너지",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     },
     {
       "company_name": "LG에너지솔루션",
@@ -1081,7 +1104,8 @@
       "verification_status": "spreadsheet_checked",
       "review_note": "",
       "industry_group": "전기장비·2차전지",
-      "user_confirmed": true
+      "user_confirmed": true,
+      "disclosure_link_status": "접수번호 미확인"
     }
   ],
   "kospi_import": {
