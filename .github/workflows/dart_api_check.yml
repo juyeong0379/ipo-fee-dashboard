@@ -1,0 +1,42 @@
+name: OpenDART connectivity check
+on:
+  push:
+    branches: [dart-api-check]
+    paths: ['.github/workflows/dart_api_check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      DART_API_KEY: ${{ secrets.DART_API_KEY }}
+      OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+      OPEN_DART_API_KEY: ${{ secrets.OPEN_DART_API_KEY }}
+      DART_KEY: ${{ secrets.DART_KEY }}
+      OPENDART_KEY: ${{ secrets.OPENDART_KEY }}
+      DART_CRTFC_KEY: ${{ secrets.DART_CRTFC_KEY }}
+    steps:
+      - name: Check registered key without revealing it
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          names = ['DART_API_KEY','OPENDART_API_KEY','OPEN_DART_API_KEY','DART_KEY','OPENDART_KEY','DART_CRTFC_KEY']
+          present = [n for n in names if os.getenv(n)]
+          if not present:
+              print('No matching repository secret available.')
+              raise SystemExit(1)
+          for n in present:
+              try:
+                  q=urllib.parse.urlencode({'crtfc_key':os.environ[n],'bgn_de':'20261110','end_de':'20261110','pblntf_ty':'C','page_count':1})
+                  with urllib.request.urlopen('https://opendart.fss.or.kr/api/list.json?'+q,timeout=20) as r:
+                      d=json.load(r)
+                  print(n, 'OpenDART status:', d.get('status'))
+                  if d.get('status') in ('000','013'):
+                      raise SystemExit(0)
+              except Exception as e:
+                  print(n,'Request failed:', type(e).__name__)
+          raise SystemExit(1)
+          PY
