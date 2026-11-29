@@ -63,58 +63,91 @@ jobs:
           def extract(raw,expected):
               z=zipfile.ZipFile(io.BytesIO(raw))
               candidates=[]
-              for n in z.namelist():
-                  if not n.lower().endswith(('.xml','.html','.htm')):continue
-                  soup=BeautifulSoup(z.read(n),'html.parser')
+              debug=[]
+              for filename in z.namelist():
+                  if not filename.lower().endswith(('.xml','.html','.htm')):continue
+                  soup=BeautifulSoup(z.read(filename),'html.parser')
+                  # Only consider tables adjacent to the heading 1. 공모개요. Keep document-order evidence.
+                  nodes=list(soup.find_all(string=True))
+                  positions={id(v):i for i,v in enumerate(nodes)}
                   for t in soup.find_all('table'):
                       if t.find('table'):continue
                       text=norm(t.get_text(' ',strip=True))
                       if '인수금액' not in text or '인수대가' not in text:continue
-                      rs=table_rows(t); hdr=None; records=[]
+                      strings=list(t.find_all(string=True))
+                      if not strings:continue
+                      start=positions.get(id(strings[0]),0); end=positions.get(id(strings[-1]),start)
+                      pre=' '.join(str(v).strip() for v in nodes[max(0,start-160):start] if str(v).strip())
+                      # Need the nearest heading, not merely any later body table.
+                      heading=list(re.finditer(r'(?:1\s*[.．]\s*공\s*모\s*개\s*요|[2-9]\s*[.．]\s*(?:공\s*모|모\s*집|인\s*수)|정\s*정\s*(?:전|후))',pre))
+                      overview=[m for m in heading if '공모개요' in norm(m.group())]
+                      if not overview:continue
+                      ctx=pre[overview[-1].start():]
+                      prior=pre[:overview[-1].start()]
+                      marks=list(re.finditer(r'정\s*정\s*(전|후)',prior))
+                      corrected=marks[-1].group(1) if marks else ''
+                      if corrected=='전':continue
+                      rs=table_rows(t); hdr=None; records=[]; lastrole=None
                       for row in rs:
                           nr=[norm(c) for c in row]
-                          if '인수금액' in nr and '인수대가' in nr:
-                              hdr=(nr.index('인수금액'),nr.index('인수대가'));continue
+                          ai=next((i for i,v in enumerate(nr) if v.startswith('인수금액')),None)
+                          bi=next((i for i,v in enumerate(nr) if v.startswith('인수대가')),None)
+                          if ai is not None and bi is not None:hdr=(ai,bi);continue
                           if hdr is None:continue
-                          a,b=hdr
-                          if len(row)<=max(a,b):continue
-                          amt,fee=val(row[a]),val(row[b])
+                          ai,bi=hdr
+                          if len(row)<=max(ai,bi):continue
+                          amt,fee=val(row[ai]),val(row[bi])
                           if amt is None or fee is None or not amt:continue
-                          prefix=row[:min(a,b)]
-                          r=next((role(c) for c in prefix if role(c)),None)
+                          prefix=row[:min(ai,bi)]
+                          r=next((role(c) for c in prefix if role(c)),None) or lastrole
                           if not r:continue
                           names=[c for c in prefix if ('증권' in c or any(x in c for x in ['모간','모건','메릴린치','UBS','골드만','씨티','크레디트'])) and not role(c)]
                           if not names:continue
+                          lastrole=r
                           records.append([r,names[0],amt,fee])
                       if not records:continue
                       total=sum(r[2] for r in records)
-                      if total!=expected*1000:continue
-                      # Following notes only, until next section. Capture source evidence and avoid guessing.
-                      notes=[]
-                      for el in t.next_elements:
-                          if getattr(el,'name',None) in ('p','tu','te'):
-                              txt=el.get_text(' ',strip=True)
-                              if len(txt)>15 and ('수수료' in txt or '인수대가' in txt or '의무인수' in txt):
-                                  if txt not in notes:notes.append(txt)
-                              if len(notes)>=18:break
-                          if getattr(el,'name',None)=='title' and '공모' not in el.get_text():break
-                      note=' '.join(notes)
-                      # select explicit base fee, or contractual total fee wording with clear percentage, never performance cap alone
-                      base=set()
-                      for item in notes:
-                          for m in re.finditer(r'(?:기본\s*인수\s*수수료|기본\s*수수료|기본\s*인수대가)[^%.]{0,160}?(\d+(?:\.\d+)?)\s*%',item):
-                              base.add(float(m.group(1))/100)
-                          if not base and '총 인수대가' in item:
-                              m=re.search(r'총\s*인수대가[^%]{0,250}?(\d+(?:\.\d+)?)\s*%',item)
-                              if m:base.add(float(m.group(1))/100)
+                      if total!=expected*1000:
+                          if total==expected and ('단위:천원' in norm(ctx) or '단위:주,천원' in norm(ctx) or '단위:천원,주' in norm(ctx)):
+                              records=[[r,n,a*1000,f*1000] for r,n,a,f in records];total*=1000
+                          else:
+                              debug.append({'total':total,'expected':expected*1000});continue
+                      post=' '.join(str(v).strip() for v in nodes[end+1:min(end+260,len(nodes))] if str(v).strip())
+                      # Keep only the immediate notes up to the next heading, correction or another disclosure section.
+                      stop=re.search(r'(?:\d+\s*[.．]\s*(?:공\s*모\s*방\s*법|공\s*모\s*일\s*정|공\s*모\s*가\s*격|인\s*수\s*등\s*에\s*관\s*한\s*사\s*항)|제\s*1\s*부\s*모\s*집\s*또\s*는\s*매\s*출|정\s*정\s*(?:전|후))',post)
+                      # Some notes refer to 제1부, so don't stop on inline references.
+                      stop=re.search(r'(?:\d+\s*[.．]\s*(?:공\s*모\s*방\s*법|공\s*모\s*일\s*정|공\s*모\s*가\s*격|인\s*수\s*등\s*에\s*관\s*한\s*사\s*항)|정\s*정\s*(?:전|후))',post)
+                      if stop:post=post[:stop.start()]
+                      notes=re.split(r'(?=주\s*\d+\s*[\)）.]|\(\s*주\s*\d+\s*\))',post)
                       eff=sum(r[3] for r in records)/total
-                      br=next(iter(base)) if len(base)==1 and 0<next(iter(base))<=eff+1e-7 else None
-                      perf=0 if br is not None and abs(eff-br)<1e-7 else (eff-br if br is not None and '성과수수료' in norm(note) and eff>=br else None)
-                      flag='의무인수 관련 확인' if perf and '의무인수' in norm(note) else ''
-                      candidates.append(dict(records=records,base=br,performance=perf,note=note[:1400],flag=flag))
-              if not candidates:return None
-              # First matching table by document order may be before correction if same offer; prefer last matching when distinct.
-              # If competing distinct underwriting tables, flag rather than arbitrarily selecting.
+                      evidence=[]; possible=[]
+                      for note in notes:
+                          note=note.strip()
+                          if not re.search(r'수\s*수\s*료|인\s*수\s*대\s*가',note):continue
+                          if len(note)>3500:note=note[:3500]
+                          # Split at the beginning of a separately described performance fee.
+                          first=re.split(r'(?:이\s*와\s*별\s*도\s*로|이\s*외|별\s*도\s*로|단\s*,?\s*발행회사|또\s*한\s*발행회사)',note,maxsplit=1)[0]
+                          for m in re.finditer(r'(\d+(?:\.\d+)?)\s*%',first):
+                              pct=float(m.group(1))/100
+                              before=first[max(0,m.start()-190):m.start()]
+                              after=first[m.end():m.end()+95]
+                              if not (0<pct<=eff+0.00005):continue
+                              if re.search(r'성과\s*수수료',before[-65:]) and not re.search(r'기본\s*(?:인수)?\s*수수료',before[-65:]):continue
+                              if re.search(r'(?:총\s*)?인수\s*대가|기본\s*(?:인수\s*)?수수료|인수\s*수수료',before) or re.search(r'기본\s*(?:인수\s*)?수수료|인수\s*수수료|인수\s*대가',after[:55]):
+                                  possible.append(pct);evidence.append(note[:1300])
+                          # Fixed KRW amount explicitly stated as underwriting fee, not a percentage.
+                          for m in re.finditer(r'(?:인수\s*수수료|기본\s*수수료|인수\s*대가)[^.!?%]{0,80}?(?:금\s*)?[\[\(]?\s*(\d+(?:\.\d+)?)\s*억\s*원',first):
+                              amt=float(m.group(1))*100000000
+                              if abs(amt-sum(r[3] for r in records))<1:
+                                  possible.append(amt/total);evidence.append(note[:1300])
+                      unique=sorted(set(round(p,10) for p in possible))
+                      br=unique[0] if len(unique)==1 else None
+                      perf=max(0,eff-br) if br is not None and eff+1e-7>=br else None
+                      flag='의무인수 관련 확인' if perf and '의무인수' in norm(post) else ''
+                      candidates.append(dict(records=records,base=br,performance=perf,note=' | '.join(dict.fromkeys(evidence))[:1500] or post[:1300],flag=flag,correction=corrected or '공모개요 (정정표시 별도 확인)',base_candidates=unique))
+              if not candidates:return {'error':'no verified overview match','debug':debug[:3]}
+              corrected=[c for c in candidates if c['correction']=='후']
+              if corrected:candidates=corrected
               uniq={}
               for c in candidates:uniq[json.dumps(c['records'],ensure_ascii=False)]=c
               if len(uniq)>1:return {'error':'multiple matching tables; manual correction check'}
@@ -137,10 +170,11 @@ jobs:
                   for f in filings:
                       data=extract(get('document.xml',rcept_no=f['rcept_no']),expected)
                       if data and 'records' in data:return dict(result,rcp=f['rcept_no'],name=f.get('corp_name'),**data)
-                  return dict(result,rcp=filings[0]['rcept_no'],error='matching offer table not unambiguously extracted')
+                  return dict(result,rcp=filings[0]['rcept_no'],**(data or {'error':'matching offer table not unambiguously extracted'}))
               except Exception as e:return dict(result,error=type(e).__name__)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
               for item in pool.map(work,rows):
                   print('DART_RESULT '+json.dumps(item,ensure_ascii=False,separators=(',',':')),flush=True)
+          
           
           PY
