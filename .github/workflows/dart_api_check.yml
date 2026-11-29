@@ -1,4 +1,4 @@
-name: OpenDART connectivity check
+name: OpenDART KOSDAQ fee research
 on:
   push:
     branches: [dart-api-check]
@@ -7,42 +7,140 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  research:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 20
     env:
       DART_API_KEY: ${{ secrets.DART_API_KEY }}
     steps:
-      - name: Check OpenDART network and API without logging credentials
+      - name: Install XML parser
+        run: python -m pip install beautifulsoup4
+      - name: Fetch final IPO filings only from OpenDART
         shell: bash
         run: |
           python - <<'PY'
-          import os, json, urllib.request, urllib.parse, urllib.error, time, socket
-          key=os.environ.get('DART_API_KEY')
-          if not key:
-              print('Key unavailable')
-              raise SystemExit(1)
-          print('Key available')
-          try:
-              socket.getaddrinfo('opendart.fss.or.kr',443)
-              print('DNS resolution succeeded')
-          except Exception as e:
-              print('DNS error:',type(e).__name__,getattr(e,'errno',None))
-          query=urllib.parse.urlencode({'crtfc_key':key,'bgn_de':'20261110','end_de':'20261110','pblntf_ty':'C','page_count':1})
-          url='https://opendart.fss.or.kr/api/list.json?'+query
-          for i in range(3):
+          import os, io, zipfile, json, re, urllib.request, urllib.parse, urllib.error, datetime, time, concurrent.futures, xml.etree.ElementTree as ET
+          from bs4 import BeautifulSoup
+          KEY=os.environ['DART_API_KEY']
+          def get(endpoint, **params):
+              url='https://opendart.fss.or.kr/api/'+endpoint+'?'+urllib.parse.urlencode(dict(crtfc_key=KEY,**params))
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'IPO disclosure research'}),timeout=25) as r: return r.read()
+                  except Exception:
+                      if attempt==2: raise RuntimeError('API connection failed')
+                      time.sleep(1+attempt)
+          def norm(s): return re.sub(r'\s+','',s)
+          def val(s):
+              s=norm(s).replace(',','').replace('원','')
+              return int(s) if re.fullmatch(r'\d+',s) else None
+          def table_rows(t):
+              result=[]; carry={}
+              for tr in t.find_all('tr'):
+                  if tr.find_parent('table') is not t: continue
+                  line={}; idx=0
+                  for c,(v,remain) in list(carry.items()):
+                      line[c]=v
+                      if remain<=1: del carry[c]
+                      else: carry[c]=(v,remain-1)
+                  for td in tr.find_all(['td','th','te','tu'],recursive=False):
+                      while idx in line: idx+=1
+                      v=td.get_text(' ',strip=True)
+                      try: span=int(td.get('colspan',1)); rs=int(td.get('rowspan',1))
+                      except: span=rs=1
+                      for i in range(span):
+                          line[idx+i]=v
+                          if rs>1: carry[idx+i]=(v,rs-1)
+                      idx+=span
+                  if line: result.append([line.get(i,'') for i in range(max(line)+1)])
+              return result
+          def role(t):
+              t=norm(t)
+              if '대표' in t and '주관' in t: return 'lead'
+              if '공동' in t and '주관' in t: return 'co'
+              if '인수회사' in t or '인수인' in t: return 'other'
+              return None
+          def extract(raw,expected):
+              z=zipfile.ZipFile(io.BytesIO(raw))
+              candidates=[]
+              for n in z.namelist():
+                  if not n.lower().endswith(('.xml','.html','.htm')):continue
+                  soup=BeautifulSoup(z.read(n),'html.parser')
+                  for t in soup.find_all('table'):
+                      if t.find('table'):continue
+                      text=norm(t.get_text(' ',strip=True))
+                      if '인수금액' not in text or '인수대가' not in text:continue
+                      rs=table_rows(t); hdr=None; records=[]
+                      for row in rs:
+                          nr=[norm(c) for c in row]
+                          if '인수금액' in nr and '인수대가' in nr:
+                              hdr=(nr.index('인수금액'),nr.index('인수대가'));continue
+                          if hdr is None:continue
+                          a,b=hdr
+                          if len(row)<=max(a,b):continue
+                          amt,fee=val(row[a]),val(row[b])
+                          if amt is None or fee is None or not amt:continue
+                          prefix=row[:min(a,b)]
+                          r=next((role(c) for c in prefix if role(c)),None)
+                          if not r:continue
+                          names=[c for c in prefix if ('증권' in c or any(x in c for x in ['모간','모건','메릴린치','UBS','골드만','씨티','크레디트'])) and not role(c)]
+                          if not names:continue
+                          records.append([r,names[0],amt,fee])
+                      if not records:continue
+                      total=sum(r[2] for r in records)
+                      if total!=expected*1000:continue
+                      # Following notes only, until next section. Capture source evidence and avoid guessing.
+                      notes=[]
+                      for el in t.next_elements:
+                          if getattr(el,'name',None) in ('p','tu','te'):
+                              txt=el.get_text(' ',strip=True)
+                              if len(txt)>15 and ('수수료' in txt or '인수대가' in txt or '의무인수' in txt):
+                                  if txt not in notes:notes.append(txt)
+                              if len(notes)>=18:break
+                          if getattr(el,'name',None)=='title' and '공모' not in el.get_text():break
+                      note=' '.join(notes)
+                      # select explicit base fee, or contractual total fee wording with clear percentage, never performance cap alone
+                      base=set()
+                      for item in notes:
+                          for m in re.finditer(r'(?:기본\s*인수\s*수수료|기본\s*수수료|기본\s*인수대가)[^%.]{0,160}?(\d+(?:\.\d+)?)\s*%',item):
+                              base.add(float(m.group(1))/100)
+                          if not base and '총 인수대가' in item:
+                              m=re.search(r'총\s*인수대가[^%]{0,250}?(\d+(?:\.\d+)?)\s*%',item)
+                              if m:base.add(float(m.group(1))/100)
+                      eff=sum(r[3] for r in records)/total
+                      br=next(iter(base)) if len(base)==1 and 0<next(iter(base))<=eff+1e-7 else None
+                      perf=0 if br is not None and abs(eff-br)<1e-7 else (eff-br if br is not None and '성과수수료' in norm(note) and eff>=br else None)
+                      flag='의무인수 관련 확인' if perf and '의무인수' in norm(note) else ''
+                      candidates.append(dict(records=records,base=br,performance=perf,note=note[:1400],flag=flag))
+              if not candidates:return None
+              # First matching table by document order may be before correction if same offer; prefer last matching when distinct.
+              # If competing distinct underwriting tables, flag rather than arbitrarily selecting.
+              uniq={}
+              for c in candidates:uniq[json.dumps(c['records'],ensure_ascii=False)]=c
+              if len(uniq)>1:return {'error':'multiple matching tables; manual correction check'}
+              return next(iter(uniq.values()))
+          corpzip=zipfile.ZipFile(io.BytesIO(get('corpCode.xml')))
+          root=ET.fromstring(corpzip.read(corpzip.namelist()[0]))
+          corp={e.findtext('stock_code','').strip():e.findtext('corp_code') for e in root.findall('list') if e.findtext('stock_code','').strip()}
+          rows=[[38,"498150",46350,14000000],[39,"271160",46346,25080000],[40,"471800",46344,42240000],[41,"493260",46343,26400000],[42,"345290",46342,25300000],[43,"493410",46338,40000000],[44,"0153R0",46337,29192000],[45,"0162D0",46336,53795000],[46,"495910",46330,27280000],[47,"0147B0",46329,41420000],[48,"359410",46328,38420000],[49,"420610",46325,22500000],[50,"439270",46325,21000000],[51,"0053F0",46324,36720000],[52,"0015M0",46318,41234965],[53,"0013Y0",46317,31200000],[54,"0158S0",46315,201091000],[55,"179880",46310,30750000],[56,"468670",46296,23400000],[57,"266690",46295,43800000],[58,"0035S0",46294,28800000],[59,"486510",46294,40000000],[60,"0010S0",46288,19200000],[61,"0161M0",46286,20000000],[62,"386380",46269,20000000],[63,"0155E0",46259,23000000],[64,"417030",46258,37492000],[65,"282620",46255,48280000],[66,"487400",46247,26400000],[67,"483350",46246,15400000],[68,"0156T0",46227,55147500],[69,"387690",46216,24840000],[70,"365660",46209,20000000],[71,"0039P0",46204,16000000],[72,"475040",46203,84000000],[73,"153890",46202,20000000],[74,"0117P0",46181,48861696],[75,"477850",46162,39525000],[76,"487580",46156,13000000],[77,"439960",46153,25020000],[78,"0011T0",46141,110700000],[79,"0007J0",46114,19588000],[80,"394420",46112,15400000],[81,"0088M0",46107,29052000],[82,"408470",46106,20900000],[83,"493280",46101,52000000],[84,"0082N0",46097,40000000],[85,"0011A0",46090,26450000],[86,"458350",46087,15300000],[87,"0001A0",46052,75000000],[88,"490470",46020,129600000],[89,"491000",46015,135850000],[90,"0013V0",46013,15200000],[91,"476830",46009,46350000],[92,"478340",46008,28380000],[93,"0007C0",46007,42120000],[94,"464490",46003,25500000],[95,"261520",46002,22500000],[96,"0015S0",46001,20150000],[97,"0009K0",45995,70730000],[98,"0015N0",45988,24000000],[99,"488900",45982,30360000],[100,"388210",45981,60500000],[101,"403850",45979,76000000],[102,"0015G0",45978,32000000],[103,"061090",45975,31808000],[104,"494120",45974,26400000],[105,"469610",45968,25872000],[106,"486990",45964,26535600],[107,"488280",45919,20856000],[108,"318060",45894,29250000],[109,"0010V0",45890,31600000],[110,"125490",45889,43500000],[111,"0008Z0",45888,57000000],[112,"484590",45887,111650000],[113,"456160",45883,52200000],[114,"309710",45876,32200000],[115,"468530",45867,21000000],[116,"475230",45866,44100000],[117,"380550",45863,28000000],[118,"484120",45861,44800000],[119,"331740",45853,30800000],[120,"234030",45845,16450000],[121,"463020",45842,33300000],[122,"340450",45819,42000000],[123,"474650",45818,20700000],[124,"475430",45810,22680000],[125,"287840",45800,25500000],[126,"489460",45797,27300000],[127,"424870",45796,32905735],[128,"376900",45789,17160000],[129,"136150",45786,16200000],[130,"476040",45786,25200000],[131,"459510",45785,17000000],[132,"081180",45775,18000000],[133,"481070",45750,32000000],[134,"462860",45740,22500000],[135,"444530",45737,13800000],[136,"098070",45736,35737200],[137,"484810",45736,41517900],[138,"226590",45723,10521000],[139,"393970",45722,27000000],[140,"489500",45713,21000000],[141,"479960",45712,14450000],[142,"463480",45708,18123540],[143,"303810",45705,18000000],[144,"475830",45702,50000000],[145,"240550",45701,31500000],[146,"212710",45700,14820000],[147,"452450",45692,18000000],[148,"462980",45692,14000000],[149,"482630",45691,19800000],[150,"096250",45681,15300000],[151,"373160",45681,17693000],[152,"450950",45681,16790000],[153,"475460",45680,19000000],[154,"387570",45652,9000000],[155,"177900",45650,20431400],[156,"476060",45645,20150000],[157,"382150",45644,10387900],[158,"457600",45642,18525000],[159,"459100",45616,19200000],[160,"466410",45615,24745000],[161,"413390",45614,17500000],[162,"475660",45614,19500000],[163,"394800",45610,14400000],[164,"464580",45609,15600000],[165,"473980",45608,34126000],[166,"163280",45604,27600000],[167,"475960",45603,32000000],[168,"376270",45601,16031000],[169,"336680",45597,45000000],[170,"475580",45597,24000000],[171,"458650",45596,96000000],[172,"466100",45593,39000000],[173,"289930",45590,22350000],[174,"475400",45589,78000000],[175,"457370",45587,28800000],[176,"474170",45586,28800000],[177,"209640",45583,42720000],[178,"465480",45583,27000000],[179,"308430",45581,28665000],[180,"381620",45565,26400000],[181,"464500",45558,21000000],[182,"461300",45534,78700000],[183,"456070",45527,23972040],[184,"476080",45526,24000000],[185,"464280",45525,13000000],[186,"389650",45524,29000000],[187,"431190",45524,21700000],[188,"088340",45520,15771000],[189,"199480",45516,22400000],[190,"460470",45510,22340000],[191,"460940",45504,29700000],[192,"373110",45488,16180000],[193,"450330",45476,28960000],[194,"462350",45475,57589000],[195,"295310",45471,43200000],[196,"160190",45470,23800000],[197,"464080",45468,23000000],[198,"458870",45462,22100000],[199,"462510",45460,20768000],[200,"453450",45457,56000000],[201,"145170",45435,16800000],[202,"456010",45429,39400000],[203,"126730",45419,27000000],[204,"452200",45415,31500000],[205,"347850",45414,36300000],[206,"412540",45412,52800000],[207,"461030",45385,32500000],[208,"455900",45377,32000000],[209,"437730",45372,60000000],[210,"036220",45364,19800000],[211,"199430",45358,28404000],[212,"360350",45345,9600000],[213,"418620",45345,22600000],[214,"068100",45344,7000000],[215,"415380",45328,15300000],[216,"452400",45323,42000000],[217,"105760",45320,27000000],[218,"460930",45317,63561100],[219,"440290",45316,22667800],[220,"457550",45315,10918000]]
+          def work(row):
+              rowno,code,serial,expected=row
+              result={'row':rowno,'code':code}
               try:
-                  req=urllib.request.Request(url,headers={'User-Agent':'IPO disclosure research','Accept':'application/json'})
-                  with urllib.request.urlopen(req,timeout=12) as r:
-                      data=json.load(r)
-                  print('OpenDART status:',data.get('status'))
-                  raise SystemExit(0 if data.get('status') in ('000','013') else 1)
-              except urllib.error.HTTPError as e:
-                  print('HTTP status:',e.code)
-              except urllib.error.URLError as e:
-                  print('Network reason:',type(e.reason).__name__,getattr(e.reason,'errno',None))
-              except Exception as e:
-                  print('Request failed:',type(e).__name__)
-              time.sleep(2)
-          raise SystemExit(1)
+                  if code not in corp:return dict(result,error='corp code not found')
+                  day=datetime.date(1899,12,30)+datetime.timedelta(days=serial)
+                  params=dict(corp_code=corp[code],bgn_de=(day-datetime.timedelta(days=60)).strftime('%Y%m%d'),end_de=day.strftime('%Y%m%d'),pblntf_ty='C',page_count=100)
+                  d=json.loads(get('list.json',**params))
+                  filings=[i for i in d.get('list',[]) if '발행조건확정' in i.get('report_nm','') and '증권신고서(지분증권)' in norm(i.get('report_nm',''))]
+                  if not filings:return dict(result,error='final filing not found',status=d.get('status'))
+                  filings.sort(key=lambda i:i['rcept_dt'],reverse=True)
+                  for f in filings:
+                      data=extract(get('document.xml',rcept_no=f['rcept_no']),expected)
+                      if data and 'records' in data:return dict(result,rcp=f['rcept_no'],name=f.get('corp_name'),**data)
+                  return dict(result,rcp=filings[0]['rcept_no'],error='matching offer table not unambiguously extracted')
+              except Exception as e:return dict(result,error=type(e).__name__)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for item in pool.map(work,rows):
+                  print('DART_RESULT '+json.dumps(item,ensure_ascii=False,separators=(',',':')),flush=True)
+          
           PY
