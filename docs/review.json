@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T00:10:06+09:00",
+  "updated_at": "2026-11-30",
   "data_policy": "pending_not_in_average",
   "records": [
     {
@@ -689,81 +689,6 @@
       "dart_rcp_no": "",
       "source_url": "",
       "verification_status": "needs_review"
-    },
-    {
-      "company_name": "엠앤씨솔루션",
-      "stock_code": "484870",
-      "listing_date": "2024-12-16",
-      "market": "코스피",
-      "listing_track": "일반",
-      "industry": "특수 목적용 기계 제조업",
-      "lead_underwriter_1": "KB증권",
-      "lead_underwriter_2": "",
-      "lead_underwriters": [
-        "KB증권"
-      ],
-      "co_underwriters": [],
-      "other_underwriters": [
-        "삼성증권",
-        "키움증권"
-      ],
-      "offering_price_krw": 65000,
-      "listed_shares": 9153900,
-      "offering_amount_100m": 1560,
-      "listing_market_cap_100m": 5950.035,
-      "underwriting_fee_100m": 26.52,
-      "base_fee_pct": 1.7,
-      "effective_fee_pct": 1.7,
-      "performance_fee_reflected_pct": null,
-      "performance_fee_contract_pct": 0.7,
-      "performance_fee_cap_pct": null,
-      "lead_effective_pct": 1.78,
-      "co_effective_pct": 1,
-      "other_effective_pct": 1,
-      "source_type": "user_public_disclosure_transcription",
-      "verification_scope": "제공 엑셀 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
-      "candidate_dart_url": "",
-      "verification_status": "needs_review",
-      "review_note": "실효 1.7%와 기본 1.7% 일치; 계약상 성과 0.7%의 별도 지급 여부 원문 재확인"
-    },
-    {
-      "company_name": "에이피알",
-      "stock_code": "278470",
-      "listing_date": "2024-02-27",
-      "market": "코스피",
-      "listing_track": "일반",
-      "industry": "기타 화학제품 제조업",
-      "lead_underwriter_1": "신한투자증권",
-      "lead_underwriter_2": "",
-      "lead_underwriters": [
-        "신한투자증권"
-      ],
-      "co_underwriters": [
-        "하나증권"
-      ],
-      "other_underwriters": [],
-      "offering_price_krw": 250000,
-      "listed_shares": 7584378,
-      "offering_amount_100m": 947.5,
-      "listing_market_cap_100m": 18960.945,
-      "underwriting_fee_100m": 34.11,
-      "base_fee_pct": 3,
-      "effective_fee_pct": 3.6,
-      "performance_fee_reflected_pct": null,
-      "performance_fee_contract_pct": null,
-      "performance_fee_cap_pct": null,
-      "lead_effective_pct": 3.75,
-      "co_effective_pct": 0.3,
-      "other_effective_pct": null,
-      "source_type": "user_public_disclosure_transcription",
-      "verification_scope": "제공 엑셀 수치 검산; DART 원문 독립 재확인 전",
-      "dart_rcp_no": "",
-      "source_url": "",
-      "candidate_dart_url": "",
-      "verification_status": "needs_review",
-      "review_note": "실효 3.6%와 기본 3.0% 차이 0.6%p의 지급 근거 미기재"
     }
   ]
 }
