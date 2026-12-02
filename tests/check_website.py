@@ -4,6 +4,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 import json
+import zipfile
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1] / "docs"
 
@@ -36,4 +38,14 @@ for path in ("data.json", "review.json"):
     assert isinstance(data.get("records"), list), path
 assert (root / "ipo_master.csv").is_file()
 subprocess.run(["node", str(root.parent / "tests" / "test_selection_ui.js")], check=True)
-print("PASS: homepage JavaScript, selection behaviour and dataset files")
+subprocess.run(["node", "--check", str(root / "ppt-export.js")], check=True)
+with tempfile.TemporaryDirectory() as tmp:
+    ppt = Path(tmp) / "export.pptx"
+    subprocess.run(["node", str(root.parent / "tests" / "test_ppt_export.js"), str(ppt)], check=True)
+    with zipfile.ZipFile(ppt) as z:
+        assert z.testzip() is None
+        assert "ppt/presentation.xml" in z.namelist()
+        for filename in z.namelist():
+            if filename.endswith((".xml", ".rels")):
+                ET.fromstring(z.read(filename))
+print("PASS: homepage JavaScript, selection behaviour, dataset files and PowerPoint export")
