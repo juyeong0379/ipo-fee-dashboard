@@ -1,0 +1,40 @@
+"use strict";
+const fs=require("fs"),path=require("path"),vm=require("vm"),assert=require("assert");
+const root=path.resolve(__dirname,"../docs");
+require(path.join(root,"ppt-export.js"));
+const api=globalThis.IPOPptx;
+const html=fs.readFileSync(path.join(root,"design-preview.html"),"utf8");
+assert(html.includes('src="./ppt-export.js?v=1"'));
+assert(html.includes("installPptButtons(p)"));
+const source=html.slice(html.indexOf("function pptModels(p){"),html.indexOf("function installPptButtons(p){"));
+const fixture=[
+ {company_name:"가기업",listing_date:"2026-01-01",market:"코스닥",industry_group:"바이오",offering_amount_100m:150,listing_market_cap_100m:2500,effective_fee_pct:4.05,base_fee_pct:3,performance_fee_reflected_pct:1,verification_status:"review_provisional"},
+ {company_name:"나기업",listing_date:"2026-02-01",market:"코스닥",industry_group:"SW",offering_amount_100m:250,listing_market_cap_100m:3500,effective_fee_pct:3.1,base_fee_pct:3,performance_fee_reflected_pct:null,verification_status:"review_provisional"},
+ {company_name:"다기업",listing_date:"2026-03-01",market:"코스닥",industry_group:"SW",offering_amount_100m:350,listing_market_cap_100m:4500,effective_fee_pct:null,base_fee_pct:null,performance_fee_reflected_pct:null,verification_status:"needs_review"}
+];
+const rate=(r,k)=>r[k]??null,rates=(rr,k)=>rr.map(r=>rate(r,k)).filter(v=>v!==null),mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,pct=v=>v===null?"-":v.toFixed(1)+"%";
+const sandbox={feeRows:p=>p===0?fixture:fixture.slice(0,2),overviewMarket:"코스닥",feeDate:"2026-12-02",el:()=>({value:"2026"}),feeAdded:new Set(),feeExcluded:new Set(),rate,rates,mean,pct,median:a=>mean(a),n:v=>v===null||v===""?null:Number(v),f:(k,d="")=>({rate:"effective_fee_pct",width:"1",threshold:"4",group:"industry",market:"코스닥"}[k]??d),fields:{industry:"업종",amount:"공모금액"},groupsFor:(rows,k)=>{const m=new Map;for(const r of rows){let label=k==="amount"?"100~300억":r.industry_group;if(!m.has(label))m.set(label,[]);m.get(label).push(r)}return [...m]}};
+vm.createContext(sandbox);vm.runInContext(source,sandbox);
+(async()=>{
+ const overview=sandbox.pptModels(0),comparison=sandbox.pptModels(1);
+ assert.equal(overview.models.length,7);assert.equal(comparison.models.length,3);
+ assert.equal(overview.models[0].series[0].values[0],3.575);
+ assert.equal(overview.models[0].series[2].values[0],1);
+ assert.equal(overview.models[0].counts[0],2);
+ assert(overview.context.provisional);assert(comparison.context.scope.includes("코스닥"));
+ const files=api.makeFiles(overview.models,overview.context);
+ assert(files["ppt/presentation.xml"].includes('type="screen16x9"'));
+ assert(files["ppt/slides/slide1.xml"].includes("연도별 평균 수수료율"));
+ assert(files["ppt/slides/slide1.xml"].includes("3.6%"));
+ assert(files["ppt/slides/slide1.xml"].includes("1.0%"));
+ assert(files["ppt/slides/slide1.xml"].includes("코스닥 잠정 수치 포함"));
+ const blob=api.zip(files),buf=Buffer.from(await blob.arrayBuffer());
+ assert.equal(buf.readUInt32LE(0),0x04034b50);assert.equal(buf.readUInt32LE(buf.length-22),0x06054b50);
+ let off=0,seen=[];
+ while(buf.readUInt32LE(off)===0x04034b50){const size=buf.readUInt32LE(off+18),len=buf.readUInt16LE(off+26),extra=buf.readUInt16LE(off+28),name=buf.toString("utf8",off+30,off+30+len),start=off+30+len+extra;assert.equal(buf.toString("utf8",start,start+size),files[name]);seen.push(name);off=start+size}
+ assert.equal(seen.length,Object.keys(files).length);
+ assert.equal(buf.readUInt32LE(off),0x02014b50);
+ const sample=api.zip(api.makeFiles(comparison.models,comparison.context));
+ if(process.argv[2])fs.writeFileSync(process.argv[2],Buffer.from(await sample.arrayBuffer()));
+ console.log("PASS: live filter scope, missing-value exclusion, chart values, editable OOXML and PPTX ZIP structure");
+})().catch(e=>{console.error(e);process.exitCode=1});
