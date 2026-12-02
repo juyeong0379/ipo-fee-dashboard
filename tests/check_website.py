@@ -6,7 +6,6 @@ import tempfile
 import json
 
 root = Path(__file__).resolve().parents[1] / "docs"
-index = (root / "index.html").read_text(encoding="utf-8")
 
 class Scripts(HTMLParser):
     def __init__(self):
@@ -23,14 +22,15 @@ class Scripts(HTMLParser):
         if self.inside:
             self.parts.append(data)
 
-p = Scripts()
-p.feed(index)
-if not p.parts:
-    raise SystemExit("Homepage has no JavaScript")
-with tempfile.TemporaryDirectory() as tmp:
-    script = Path(tmp) / "homepage.js"
-    script.write_text("\n".join(p.parts), encoding="utf-8")
-    subprocess.run(["node", "--check", str(script)], check=True)
+for filename in ("index.html", "design-preview.html"):
+    p = Scripts()
+    p.feed((root / filename).read_text(encoding="utf-8"))
+    if not p.parts:
+        raise SystemExit(f"{filename} has no JavaScript")
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp) / "homepage.js"
+        script.write_text("\n".join(p.parts), encoding="utf-8")
+        subprocess.run(["node", "--check", str(script)], check=True)
 for path in ("data.json", "review.json"):
     data = json.loads((root / path).read_text(encoding="utf-8"))
     assert isinstance(data.get("records"), list), path
