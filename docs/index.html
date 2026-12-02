@@ -458,7 +458,7 @@ var el=function(x){return document.getElementById(x)};
 var controls=["market","track","industry","underwriter","dateFrom","dateTo","amountMin","amountMax","capMin","capMax","search"];var feeMode="list";var marketScope="";
 function safe(s){return String(s==null?"":s).replace(/미확인/g,"-").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function number(x){if(x===null||x===undefined||String(x).trim()==="")return null;var n=Number(String(x).replace(/,/g,""));return Number.isFinite(n)?n:null}
-function format(x){return x===null?"-":x.toLocaleString("ko-KR",{maximumFractionDigits:2})}
+function format(x){return x===null?"-":x.toLocaleString("ko-KR",{maximumFractionDigits:1})}
 function isApproved(r){return ["verified","manual_verified"].indexOf(r.verification_status)>=0}
 function validRate(x){var n=number(x);return n!==null&&n>=0&&n<=20?n:null}
 function avg(items,key){var vals=items.map(function(r){return validRate(r[key])}).filter(function(x){return x!==null});return vals.length?vals.reduce(function(a,b){return a+b},0)/vals.length:null}
@@ -515,23 +515,23 @@ function renderFeeAnalytics(){
 var key=el("feeGroup").value,m=new Map();
 function bucket(v,limits){if(v===null)return "-";for(var i=0;i<limits.length;i++){if(v<limits[i])return i?format(limits[i-1])+"억 이상 ~ "+format(limits[i])+"억 미만":format(limits[i])+"억 미만"}return format(limits[limits.length-1])+"억 이상"}
 filtered.forEach(function(r){var keys=key==="market"?[r.market]:key==="amount"?[bucket(number(r.offering_amount_100m),[100,300,500,1000,3000])]:key==="cap"?[bucket(cap(r),[1000,3000,5000,10000,50000])]:key==="track"?[trackGroup(r)]:key==="industry"?[r.industry]:brokers(r);if(!keys.length)keys=["-"];keys.forEach(function(k){k=k||"-";if(!m.has(k))m.set(k,[]);m.get(k).push(r)})});
-function meanLabel(rows,k){var a=avg(rows,k),n=rows.filter(function(r){return validRate(r[k])!==null}).length;return a===null?"— (0건)":a.toFixed(2)+"% ("+n+"건)"}
+function meanLabel(rows,k){var a=avg(rows,k),n=rows.filter(function(r){return validRate(r[k])!==null}).length;return a===null?"— (0건)":a.toFixed(1)+"% ("+n+"건)"}
 el("feeGroupRows").innerHTML=Array.from(m.entries()).sort(function(a,b){return b[1].length-a[1].length||a[0].localeCompare(b[0],"ko")}).map(function(x){return '<tr><td>'+safe(x[0])+'</td><td>'+x[1].length+'</td><td>'+meanLabel(x[1],"base_fee_pct")+'</td><td>'+meanLabel(x[1],"performance_fee_cap_pct")+'</td></tr>'}).join("")||'<tr><td colspan="4">분석 가능한 기업이 없습니다.</td></tr>';
 var field=el("feeDistType").value,vals=filtered.map(function(r){return validRate(r[field])}).filter(function(v){return v!==null}).sort(function(a,b){return a-b}),bins=[0,1,2,3,4,5,6,Infinity],counts=bins.slice(0,-1).map(function(v,i){return vals.filter(function(x){return x>=v&&x<bins[i+1]}).length}),max=Math.max(1,...counts),n=vals.length,median=n?(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2:null;
-el("feeDistSummary").textContent=n?"확인 "+n+"개사 · 미입력 "+(filtered.length-n)+"개사 · 중앙값 "+median.toFixed(2)+"% · 최소 "+vals[0].toFixed(2)+"% · 최대 "+vals[n-1].toFixed(2)+"%":"확인된 수수료율이 없습니다. 미입력 값은 0%로 계산하지 않습니다.";
+el("feeDistSummary").textContent=n?"확인 "+n+"개사 · 미입력 "+(filtered.length-n)+"개사 · 중앙값 "+median.toFixed(1)+"% · 최소 "+vals[0].toFixed(1)+"% · 최대 "+vals[n-1].toFixed(1)+"%":"확인된 수수료율이 없습니다. 미입력 값은 0%로 계산하지 않습니다.";
 el("feeDistChart").innerHTML=n?counts.map(function(c,i){return '<div class="fee-dist-col"><strong>'+c+'건</strong><div class="fee-dist-track"><i style="height:'+c/max*100+'%"></i></div><small>'+bins[i]+(i===counts.length-1?'% 이상':'~'+bins[i+1]+'% 미만')+'</small></div>'}).join(""):"";
 }
 el("feeGroup").addEventListener("change",renderFeeAnalytics);el("feeDistType").addEventListener("change",renderFeeAnalytics);
 function render(){var base=avg(filtered,"base_fee_pct"),perf=avg(filtered,"performance_fee_cap_pct");renderFeeAnalytics();
 var baseCount=filtered.filter(function(r){return validRate(r.base_fee_pct)!==null}).length;
 var perfCount=filtered.filter(function(r){return validRate(r.performance_fee_cap_pct)!==null}).length;
-el("baseMean").textContent=base===null?"-":base.toFixed(2)+"%";el("perfMean").textContent=perf===null?"-":perf.toFixed(2)+"%";
+el("baseMean").textContent=base===null?"-":base.toFixed(1)+"%";el("perfMean").textContent=perf===null?"-":perf.toFixed(1)+"%";
 el("baseSample").textContent="산출 기업 "+baseCount+"건 · 수수료율 단순평균";
 el("perfSample").textContent="산출 기업 "+perfCount+"건 · 실제 지급률과 다른 계약상 상한";
 el("numRecords").textContent=filtered.length+"건";el("download").disabled=!filtered.length;
 var start=(page-1)*perPage,part=filtered.slice(start,start+perPage),td=part.map(function(r){
 var link=/^https:\/\/dart\.fss\.or\.kr\//.test(r.source_url||"")?'<a href="'+safe(r.source_url)+'" target="_blank" rel="noopener">원문 보기</a>':"-";
-return '<tr><td>'+safe(r.company_name||"-")+'</td><td class="mono">'+safe(r.listing_date||"-")+'</td><td>'+safe(r.market||"-")+'</td><td>'+safe(r.listing_track||"-")+'</td><td>'+safe(r.industry||"-")+'</td><td>'+safe([r.lead_underwriter_1,r.lead_underwriter_2].filter(Boolean).join(", ")||"-")+'</td><td class="mono">'+format(number(r.offering_amount_100m))+'</td><td class="mono">'+format(cap(r))+'</td><td class="mono">'+(validRate(r.base_fee_pct)===null?"-":validRate(r.base_fee_pct).toFixed(2)+"%")+'</td><td class="mono">'+(validRate(r.performance_fee_cap_pct)===null?"-":validRate(r.performance_fee_cap_pct).toFixed(2)+"%")+'</td><td>'+link+'</td><td><button type="button" class="table-exclude" data-exclude="'+safe(companyKey(r))+'">제외</button></td></tr>'}).join("");
+return '<tr><td>'+safe(r.company_name||"-")+'</td><td class="mono">'+safe(r.listing_date||"-")+'</td><td>'+safe(r.market||"-")+'</td><td>'+safe(r.listing_track||"-")+'</td><td>'+safe(r.industry||"-")+'</td><td>'+safe([r.lead_underwriter_1,r.lead_underwriter_2].filter(Boolean).join(", ")||"-")+'</td><td class="mono">'+format(number(r.offering_amount_100m))+'</td><td class="mono">'+format(cap(r))+'</td><td class="mono">'+(validRate(r.base_fee_pct)===null?"-":validRate(r.base_fee_pct).toFixed(1)+"%")+'</td><td class="mono">'+(validRate(r.performance_fee_cap_pct)===null?"-":validRate(r.performance_fee_cap_pct).toFixed(1)+"%")+'</td><td>'+link+'</td><td><button type="button" class="table-exclude" data-exclude="'+safe(companyKey(r))+'">제외</button></td></tr>'}).join("");
 el("tbody").innerHTML=td||'<tr><td colspan="12" style="padding:35px;text-align:center;color:#7b8da4">선택 조건에 맞는 IPO가 없습니다. 필터를 조정해 주세요.</td></tr>';
 el("pageinfo").textContent=filtered.length?(start+1)+"–"+Math.min(start+perPage,filtered.length)+" / "+filtered.length+"건":"0건";
 el("prev").disabled=page===1;el("next").disabled=page*perPage>=filtered.length;
@@ -577,8 +577,8 @@ var a=avg(rows,"base_fee_pct"),b=avg(rows,"performance_fee_cap_pct");
 var stats=years.map(function(y){var rr=rows.filter(function(r){return Number(String(r.listing_date).slice(0,4))===y});return {year:y,base:avg(rr,"base_fee_pct"),perf:avg(rr,"performance_fee_cap_pct"),bn:rr.filter(function(r){return validRate(r.base_fee_pct)!==null}).length,pn:rr.filter(function(r){return validRate(r.performance_fee_cap_pct)!==null}).length}});
 var max=Math.max(1,...stats.flatMap(function(s){return [s.base||0,s.perf||0]}));
 el("annualPeriod").textContent=years[0]+"~"+end+"년 (당해연도 누적) · 연도별 평균 수수료율";
-el("annualSummary").innerHTML='<div><small>5개년 평균 기본수수료율</small><strong>'+(a===null?"-":a.toFixed(2)+"%")+'</strong><small>검증 '+rows.filter(function(r){return validRate(r.base_fee_pct)!==null}).length+'건</small></div><div><small>5개년 평균 성과수수료 상한</small><strong>'+(b===null?"-":b.toFixed(2)+"%")+'</strong><small>검증 '+rows.filter(function(r){return validRate(r.performance_fee_cap_pct)!==null}).length+'건</small></div>';
-function bar(v,n,cls){return '<div class="annual-bar '+cls+'"><span>'+(v===null?"-":v.toFixed(2)+"%")+'</span><div class="annual-track">'+(v===null?'<i class="annual-missing"></i>':'<i style="height:'+Math.max(0,v/max*100)+'%"></i>')+'</div><small>'+n+'건</small></div>'}
+el("annualSummary").innerHTML='<div><small>5개년 평균 기본수수료율</small><strong>'+(a===null?"-":a.toFixed(1)+"%")+'</strong><small>검증 '+rows.filter(function(r){return validRate(r.base_fee_pct)!==null}).length+'건</small></div><div><small>5개년 평균 성과수수료 상한</small><strong>'+(b===null?"-":b.toFixed(1)+"%")+'</strong><small>검증 '+rows.filter(function(r){return validRate(r.performance_fee_cap_pct)!==null}).length+'건</small></div>';
+function bar(v,n,cls){return '<div class="annual-bar '+cls+'"><span>'+(v===null?"-":v.toFixed(1)+"%")+'</span><div class="annual-track">'+(v===null?'<i class="annual-missing"></i>':'<i style="height:'+Math.max(0,v/max*100)+'%"></i>')+'</div><small>'+n+'건</small></div>'}
 el("annualChart").innerHTML='<div class="annual-legend"><span>■ 기본수수료율</span><span>■ 성과수수료 상한</span></div><div class="annual-years">'+stats.map(function(s){return '<div class="annual-year"><div class="annual-pair">'+bar(s.base,s.bn,"base")+bar(s.perf,s.pn,"perf")+'</div><strong>'+s.year+(s.year===end?" YTD":"")+'</strong></div>'}).join("")+'</div>';
 }
 if(typeof window!=="undefined")window.setFeeView=function(mode){feeMode=mode;el("feeMarketTitle").textContent=mode==="list"?"IPO 인수수수료 목록":"IPO 인수수수료 분석";["feeResultHeading","feeStats","feeAnalytics"].forEach(function(id){el(id).hidden=mode!=="analysis"});el("annualFee").hidden=mode!=="analysis"||el("market").value!=="코스피";};
