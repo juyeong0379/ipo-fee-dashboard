@@ -19,11 +19,12 @@ const sandbox={fee:fixture,pendingKospi:[],benchmarkBaseline:null,feeRows:p=>p==
 vm.createContext(sandbox);vm.runInContext(helpers,sandbox);vm.runInContext(source,sandbox);
 (async()=>{
  const overview=sandbox.pptModels(0),comparison=sandbox.pptModels(1);
- assert.equal(overview.models.length,5);assert.equal(comparison.models.length,4);
- assert.equal(comparison.models[0].kind,"line");
- assert.equal(comparison.models[0].title,"공모금액 상한 확대에 따른 평균 변화");
+ assert.equal(overview.models.length,5);assert.equal(comparison.models.length,3);
+ assert.equal(comparison.models[0].kind,"hist");
+ assert.equal(comparison.models[1].kind,"column");
  assert.equal(comparison.models[2].kind,"column");
- assert.equal(comparison.models[3].kind,"column");
+ assert(!html.includes('id="benchmarkSave"'));
+ assert(!html.includes("공모금액 상한 확대에 따른 평균 변화"));
  const feeChartFns=html.slice(html.indexOf('function feeBars('),html.indexOf('function opt(',html.indexOf('function feeBars(')));
  const chartSandbox={groupsFor:sandbox.groupsFor,rates,mean,pct,fields:sandbox.fields,esc:s=>String(s)};
  vm.createContext(chartSandbox);vm.runInContext(feeChartFns,chartSandbox);
