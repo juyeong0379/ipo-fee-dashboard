@@ -21,10 +21,10 @@ function canvas(opts={}){
 }
 function slide(model,context,page,total){
  const o=model.options||{},{shape,text,segment,render}=canvas(o),colors=o.color?[o.color,o.color,o.color]:[C.green,C.mint,C.sand],series=model.series,cats=model.labels,unit=model.unit||"%";
- shape(0,0,W,H,C.white);shape(.42,.35,.09,.58,C.green);text("IPO  |  UNDERWRITING FEES",.62,.30,10,.27,10,C.deep,true);
+ if(!model.nativeChartOnly){shape(0,0,W,H,C.white);shape(.42,.35,.09,.58,C.green)}text("IPO  |  UNDERWRITING FEES",.62,.30,10,.27,10,C.deep,true);
  text(model.title,.62,.67,12.0,.62,26,C.ink,true);
  text(model.subtitle||"",.64,1.30,12,.30,12,C.muted);
- shape(.64,1.76,12.05,.018,C.grid);
+ if(!model.nativeChartOnly)shape(.64,1.76,12.05,.018,C.grid);
  const scope=context.scope||"전체";
  text(scope,.64,1.84,12.05,.42,10,C.muted);
  // Native Office chart exporter provides the data marks, axes, legends and labels.
@@ -60,7 +60,7 @@ function slide(model,context,page,total){
    if(model.kind==="hist"&&model.threshold!=null&&model.edges?.length){const lo=model.edges[0][0],hi=model.edges.at(-1)[1];if(model.threshold>=lo&&model.threshold<=hi){const x=l+(r-l)*(model.threshold-lo)/(hi-lo);for(let y=t;y<b;y+=.13)shape(x,y,.025,.075,C.deep);text("기준 "+label(model.threshold,"%"),Math.min(r-1.3,Math.max(l,x-.65)),t-.42,1.3,.24,9,C.deep,true,"ctr")}}
  }
  }
- shape(.64,6.79,12.05,.014,C.grid);
+ if(!model.nativeChartOnly)shape(.64,6.79,12.05,.014,C.grid);
  text("자료: KIND, DART  |  "+(context.provisional?"코스닥 잠정 수치 포함 · 공시 원문 검토 필요":"요율별 입력값 기준")+"  |  미입력 요율 평균 제외",.64,6.87,11.4,.22,9,C.muted);
  text((context.date?"DB "+context.date+"  |  ":"")+"기업별 단순평균 · 소수점 첫째 자리 표시"+(model.kind==="hist"?" · 구간 하한 이상, 상한 미만":""),.64,7.12,11.4,.21,9,C.muted);
  text(page+" / "+total,11.85,6.97,.8,.28,10,C.deep,true,"r");
