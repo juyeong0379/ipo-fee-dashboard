@@ -73,7 +73,7 @@ function chart(model,index){
  const catPos=direction==="bar"?"l":"b",valPos=direction==="bar"?"b":"l";
  const labelFonts='<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="'+Math.round(fs*100)+'"><a:latin typeface="'+font+'"/><a:ea typeface="'+font+'"/></a:defRPr></a:pPr><a:endParaRPr lang="ko-KR"/></a:p></c:txPr>';
  const catAxis='<c:catAx><c:axId val="'+xAxis+'"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="'+catPos+'"/><c:tickLblPos val="nextTo"/>'+labelFonts+'<c:crossAx val="'+yAxis+'"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/></c:catAx>';
- const grid=opts.grid===false?'':'<c:majorGridlines><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="DCE6E1"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>';
+ const grid=opts.grid===false?'<c:majorGridlines><c:spPr><a:ln><a:noFill/></a:ln></c:spPr></c:majorGridlines>':'<c:majorGridlines><c:spPr><a:ln w="9525"><a:solidFill><a:srgbClr val="DCE6E1"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>';
  const valAxis='<c:valAx><c:axId val="'+yAxis+'"/>'+scale+'<c:delete val="0"/><c:axPos val="'+valPos+'"/>'+grid+'<c:numFmt formatCode="'+xml(numFormat)+'" sourceLinked="0"/><c:majorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+labelFonts+'<c:crossAx val="'+xAxis+'"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx>';
  const legend=series.length>1?'<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>':"";
  return head+'<c:chartSpace xmlns:c="'+C+'" xmlns:a="'+A+'" xmlns:r="'+R+'"><c:lang val="ko-KR"/><c:roundedCorners val="0"/><c:chart><c:autoTitleDeleted val="1"/><c:plotArea><c:layout/>'+graph+catAxis+valAxis+'</c:plotArea>'+legend+'<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>'+labelFonts+'<c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>';
@@ -83,7 +83,7 @@ function frame(index){
  return '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="'+n+'" name="Excel-editable IPO chart '+index+'"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="'+emu(.74)+'" y="'+emu(2.54)+'"/><a:ext cx="'+emu(11.90)+'" cy="'+emu(4.06)+'"/></p:xfrm><a:graphic><a:graphicData uri="'+C+'"><c:chart xmlns:c="'+C+'" xmlns:r="'+R+'" r:id="rId2"/></a:graphicData></a:graphic></p:graphicFrame>';
 }
 function makeFiles(models,context){
- const slides=api.paginate(models),files=baseMakeFiles(models,context);
+ const slides=api.paginate(models),files=baseMakeFiles(models.map(m=>({...m,nativeChartOnly:true})),context);
  let extra="";
  slides.forEach((model,i)=>{
   const n=i+1,slide="ppt/slides/slide"+n+".xml",rel="ppt/slides/_rels/slide"+n+".xml.rels",wb="ppt/embeddings/IPO_ChartData_"+n+".xlsx";
