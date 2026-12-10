@@ -388,12 +388,18 @@ function pptModels(p){
 
  }else{
   const kind=keys[0],group=f("group","industry");let width=Number(f("width","1")),threshold=n(f("threshold","4"));if(![.5,1,2].includes(width))width=1;if(threshold!==null&&(threshold<0||threshold>20))threshold=null;
+  const trend=benchmarkRangePoints(benchmarkCriteria());
+  if(trend.some(x=>x.mean!==null))models.push({title:"공모금액 상한 확대에 따른 평균 변화",subtitle:"다른 조건 고정 · 공모금액 상한 단계별 확대 · n=기본수수료 확인 기업",kind:"line",unit:"%",labels:trend.map(x=>x.label),counts:trend.map(x=>x.n),series:[{name:"평균 기본수수료율",values:trend.map(x=>x.mean)}]});
+  if(benchmarkBaseline){
+   const a=rates(fee.filter(r=>benchmarkMatches(r,benchmarkBaseline)),"base_fee_pct"),b=rates(rr,"base_fee_pct");
+   if(a.length||b.length)models.push({title:"시나리오 A/B 평균 비교",subtitle:"저장된 A 기준과 현재 B 기준 · n=요율 확인 기업",kind:"column",unit:"%",labels:["A 저장 기준","B 현재 기준"],counts:[a.length,b.length],series:[{name:"평균 기본수수료율",values:[mean(a),mean(b)]}]})
+  }
   hist("수수료 분포 및 평균 비교",kind,width,threshold);
   horizontalGroup(fields[group]+"별 평균 수수료율",group,kind);
   horizontalGroup("공모규모별 기본수수료율","amount",keys[0]);
  }
- const filterLabels={market:"시장",from:"상장일 시작",to:"상장일 종료",industry:"업종",track:"트랙",broker:"인수단",affiliate:"계열사",query:"기업명",product:"주요제품",amountMin:"공모금액 최소(억)",amountMax:"공모금액 최대(억)",capMin:"시총 최소(억)",capMax:"시총 최대(억)"};
- let scope=p===0?overviewMarket+" · "+(el("year").value==="all"?(overviewMarket==="코스피"?"2022~2026":"2024~2026"):el("year").value+"년"):"비교기업 "+Object.entries(filterLabels).filter(([k])=>f(k)!=="").map(([k,l])=>l+" "+f(k)).join(" · ")+(feeAdded.size||feeExcluded.size?" · 직접 추가 "+feeAdded.size+" / 제외 "+feeExcluded.size:"");
+ const filterLabels={market:"시장",from:"상장일 시작",to:"상장일 종료",industry:"업종",track:"트랙",broker:"인수단",affiliate:"계열사",amountMin:"공모금액 최소(억)",amountMax:"공모금액 최대(억)",capMin:"시총 최소(억)",capMax:"시총 최대(억)"};
+ let scope=p===0?overviewMarket+" · "+(el("year").value==="all"?(overviewMarket==="코스피"?"2022~2026":"2024~2026"):el("year").value+"년"):"비교기업 "+Object.entries(filterLabels).filter(([k])=>f(k)!=="").map(([k,l])=>l+" "+f(k)).join(" · ");
  return {models:models.filter(m=>m.labels.length&&m.series.some(s=>s.values.some(v=>v!==null&&v!==undefined&&Number.isFinite(v)))),context:{scope:scope+" · 통계 대상 "+rr.length+"개사",date:feeDate,provisional:rr.some(r=>r.verification_status==="review_provisional")}};
 }
 function openPptSettings(items,context){
