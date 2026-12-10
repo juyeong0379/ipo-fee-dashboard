@@ -149,6 +149,25 @@ tbody tr:hover,.overview-table tbody tr:hover,.fee-theme .fee-table tbody tr:hov
 .benchmark-delta strong{color:#006F60}
 @media(max-width:1100px){.benchmark-condition-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.benchmark-setup{padding:14px!important}.benchmark-main-fields,.benchmark-detail .fee-form,.benchmark-range-fields,.benchmark-scenarios{grid-template-columns:1fr!important}}
+
+/* Original straightforward Custom Analysis layout + only two range sliders */
+.fee-simple-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fee-simple-filters label{color:#344F44;font-weight:650}
+.fee-ranges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}
+.fee-range-panel{min-width:0;border:1px solid #D9E6DF;border-radius:9px;background:#FAFCFB;padding:15px}
+.fee-range-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;font-size:13px;color:#25453A}
+.fee-range-heading span{font-weight:750;color:#008675;white-space:nowrap}
+.fee-range-line{margin-bottom:11px}
+.fee-range-line label{display:flex;justify-content:space-between;gap:7px;font-size:11px;font-weight:650;color:#426257}
+.fee-range-line label b{font-variant-numeric:tabular-nums;color:#008675}
+.fee-range-line input[type="range"]{width:100%;accent-color:#009178;cursor:pointer;display:block;margin-top:8px}
+.fee-range-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:12px 0 7px!important}
+.fee-range-inputs label{color:#426257;font-weight:650}
+.fee-range-inputs input{background:white!important;color:#20342F;border:1px solid #CBDAD3;border-radius:6px}
+.fee-range-panel .fine{color:#667D72;line-height:1.5;font-size:10px}
+.fee-range-warning{margin:13px 0 0;padding:10px 12px;border:1px solid #D9B6A7;border-radius:8px;background:#FEF7F3;color:#914D36;font-size:12px}
+@media(max-width:1050px){.fee-simple-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.fee-ranges,.fee-simple-filters{grid-template-columns:1fr}}
 </style></head><body><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6c0af" stroke-width="1.6"><path d="M4 19V5h16M7 15l4-5 4 3 5-6M17 7h3v3"/></svg></div><div><strong>IPO LAB</strong><small>ECM INTELLIGENCE</small></div></div><div class="nav-label">WORKSPACE</div><nav id="nav"></nav><div class="side-foot">DESIGN PREVIEW / 01<br>IPO PROPOSAL SUPPORT</div></aside><main class="workspace"><header class="topbar"><button class="hamb" id="hamb" aria-label="메뉴">☰</button><div class="crumb" id="crumb"></div><div class="top-right"><span id="updated" class="updated">DB 업데이트 · 확인 중</span><span class="tag">DESIGN PREVIEW</span><a class="old" href="./index.html">기존 서비스 ↗</a></div></header><section class="heading"><div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="desc"></p></div><div class="filters" id="globalFilters"><select id="year" aria-label="기간"><option value="all">최근 5개년</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select><select id="market" aria-label="시장"><option value="all">전체 시장</option><option>코스피</option><option>코스닥</option></select></div></section><div id="content"></div><div class="footer">IPO LAB · 디자인 검토용 비공식 시안 / 기존 홈페이지와 별도 운영 · 표본 데이터는 실제 실적이 아님</div></main></div><script src="./ppt-export.js?v=2"></script>
 <script src="./ppt-native-chart.js?v=1"></script><script>
 "use strict";
@@ -309,52 +328,77 @@ return '<section class="card market-switch"><div><div class="eyebrow">UNDERWRITI
 +card("업종별 평균 수수료율","바이오 / 비바이오별 기업 수 및 평균 기본수수료율",industryBars())
 +'</div><section class="card"><div class="table-head"><div><h2>기업 리스트 · '+name+'</h2><p>등록 '+all.length+'개사'+(isK?'':' · 최종 원문 검토 전 잠정 수치')+(waiting.length?' · 미입력 기업은 통계에서 제외':'')+'</p></div><button class="action" id="feeCsv" '+(!all.length?"disabled":"")+'>CSV 다운로드</button></div>'+overviewList(all)+'</section>'+(waiting.length?'<div style="height:14px"></div>'+card("수수료 미입력 기업","원문 재확인 필요 · 평균 제외",table(["회사명","기본수수료율","확인 사항"],waiting.map(r=>[r.company_name,pct(n(r.base_fee_pct)),r.review_note]))):"")+'';
 }
+function feeRangePanel(field,title,sliderMax,step){
+ const lowKey=field+"Min",highKey=field+"Max",low=n(f(lowKey)),high=n(f(highKey));
+ const lo=low===null?"최소 제한 없음":fmt(low)+"억",hi=high===null?"상한 없음":fmt(high)+"억";
+ const minimum=Math.max(0,Math.min(sliderMax,low??0)),maximum=Math.max(0,Math.min(sliderMax,high??sliderMax));
+ return '<div class="fee-range-panel"><div class="fee-range-heading"><strong>'+title+'</strong><span>'+lo+' ~ '+hi+'</span></div>'+
+ '<div class="fee-range-line"><label>최소 <b data-bound-label="'+lowKey+'">'+lo+'</b></label><input type="range" data-range="'+lowKey+'" min="0" max="'+sliderMax+'" step="'+step+'" value="'+minimum+'"></div>'+
+ '<div class="fee-range-line"><label>최대 <b data-bound-label="'+highKey+'">'+hi+'</b></label><input type="range" data-range="'+highKey+'" min="0" max="'+sliderMax+'" step="'+step+'" value="'+maximum+'"></div>'+
+ '<div class="fee-form fee-range-inputs">'+inp(lowKey,"최솟값 (억원)","number")+inp(highKey,"최댓값 (억원)","number")+'</div>'+
+ '<p class="fine">슬라이더 오른쪽 끝은 상한 없음 · 슬라이더 범위 밖 수치는 직접 입력</p></div>'
+}
 function feePage(p){
  if(p===0)return marketOverview();
- const criteria=benchmarkCriteria(),rows=feeRows(1),valid=rates(rows,"base_fee_pct"),average=mean(valid),mid=median(valid),low=n(criteria.amountMin),high=n(criteria.amountMax),rangePoints=benchmarkRangePoints(criteria);
- const baseline=benchmarkBaseline?benchmarkPool().filter(r=>benchmarkMatches(r,benchmarkBaseline)):null,baselineValues=baseline?rates(baseline,"base_fee_pct"):[],baseAvg=baseline?mean(baselineValues):null,delta=baseAvg===null||average===null?null:average-baseAvg;
- const invalidRange=low!==null&&high!==null&&high<low,invalidDate=criteria.from&&criteria.to&&criteria.from>criteria.to;
- const chosenRange=(low===null?"최소 제한 없음":fmt(low)+"억원")+" ~ "+(high===null?"상한 없음":fmt(high)+"억원");
- const sliderMin=Math.min(5000,Math.max(0,low??0)),sliderMax=Math.min(5000,Math.max(0,high??5000));
- const describe=c=>[c.market||"전체 시장",c.industry||"전체 업종",c.track||"전체 트랙",c.amountMin||c.amountMax?(c.amountMin||"0")+"억~"+(c.amountMax||"상한 없음"):"공모금액 전체",c.from||c.to?(c.from||"시작 무제한")+"~"+(c.to||"종료 무제한"):"전체 기간"].join(" · ");
- let html='<div class="demo"><span class="dot"></span>BENCHMARK SIMULATOR · 선택 조건을 충족하는 기업 전체 자동 포함 · 계약상 기본수수료율 평균 · 미입력 요율 제외</div>';
- html+='<section class="card fee-section benchmark-setup"><div class="table-head"><div><h2>01. 비교기업 선정 기준</h2><p>기준을 조정하면 해당 기업이 일괄 포함되며, 평균과 표본 수가 함께 갱신됩니다.</p></div><button class="action" id="feeReset">전체 초기화</button></div>';
- html+='<div class="benchmark-condition-grid"><div class="benchmark-conditions"><div class="benchmark-label">핵심 비교 조건</div><div class="fee-form benchmark-main-fields">'
-  +opt("market","시장",["코스피","코스닥"])+opt("industry","업종",["바이오","비바이오"])+opt("track","상장트랙",unique(["일반","기술특례",...fee.map(track)]))+opt("broker","인수단 (대표·공동·인수)",unique(fee.flatMap(allBrokers)))+'</div>'
-  +'<details class="benchmark-detail"><summary>기간 · 시가총액 · 계열사 등 추가 조건</summary><div class="fee-form">'+inp("from","상장일 시작","date")+inp("to","상장일 종료","date")+inp("capMin","시가총액 최소 (억)","number")+inp("capMax","시가총액 최대 (억)","number")+opt("affiliate","계열사",unique(fee.map(aff)))+'</div></details></div>';
- html+='<div class="benchmark-range-panel"><div class="benchmark-label">공모금액 범위 조정</div><div class="benchmark-selected-range">'+esc(chosenRange)+'</div>'
-  +'<div class="benchmark-slider-line"><label for="benchSliderMin">최소 공모금액 <b data-bound-label="amountMin">'+fmt(sliderMin)+'억원</b></label><input id="benchSliderMin" type="range" data-range="amountMin" min="0" max="5000" step="50" value="'+sliderMin+'"></div>'
-  +'<div class="benchmark-slider-line"><label for="benchSliderMax">최대 공모금액 <b data-bound-label="amountMax">'+(high===null?"상한 없음":fmt(high)+"억원")+'</b></label><input id="benchSliderMax" type="range" data-range="amountMax" min="0" max="5000" step="50" value="'+sliderMax+'"></div>'
-  +'<div class="fee-form benchmark-range-fields">'+inp("amountMin","최솟값 직접 입력 (억원)","number")+inp("amountMax","최댓값 직접 입력 (억원)","number")+'</div><p class="fine">슬라이더 최대 5,000억원 · 최대값을 끝까지 이동하면 상한 제한 없음 · 숫자는 직접 입력 가능</p></div></div>';
- if(invalidRange||invalidDate)html+='<p class="benchmark-warning" role="alert">'+(invalidRange?"공모금액 최대값이 최소값보다 작습니다. ":"")+(invalidDate?"상장일 종료가 시작보다 앞섭니다.":"")+'</p>';
- html+='</section>';
- html+='<div class="kpis benchmark-kpis">'+metric("평균 기본수수료율",pct(average),"요율 확인 "+valid.length+"개사",0)+metric("중앙값",pct(mid),"극단값 영향을 함께 확인",1)+metric("선정 기업",rows.length+"개사","조건 충족 기업 전체",2)+metric("요율 미입력",rows.length-valid.length+"개사","평균 계산에서만 제외",3)+'</div>';
- html+='<section class="card fee-section benchmark-sensitivity"><h2>02. 공모금액 범위 확대에 따른 평균 변화</h2><p>다른 조건을 고정하고 공모금액 상한만 넓혔을 때의 평균 기본수수료율과 표본 수입니다.</p>'+benchmarkTrend(rangePoints)+'</section>';
- html+='<section class="card fee-section benchmark-comparison"><div class="table-head"><div><h2>03. 시나리오 A/B 비교</h2><p>A의 조건을 저장한 뒤 B의 필터를 변경하면 동일한 기준으로 결과를 비교할 수 있습니다.</p></div><div class="benchmark-actions"><button class="action" id="benchmarkSave">현재 조건을 A로 저장</button>'+(benchmarkBaseline?'<button class="action" id="benchmarkClear">A 해제</button>':"")+'</div></div><div class="benchmark-scenarios">'
-  +'<div class="benchmark-scenario"><div class="benchmark-scenario-name">A · 저장한 비교 기준</div>'+(baseline?'<div class="benchmark-scenario-value">'+pct(baseAvg)+'</div><div class="benchmark-scenario-info">중앙값 '+pct(median(baselineValues))+' · 확인 '+baselineValues.length+'개사 / 선정 '+baseline.length+'개사</div><p class="fine">'+esc(describe(benchmarkBaseline))+'</p>':'<div class="benchmark-placeholder">먼저 기준을 정하고 「현재 조건을 A로 저장」을 눌러주세요.</div>')+'</div>'
-  +'<div class="benchmark-scenario"><div class="benchmark-scenario-name">B · 현재 조정 중인 기준</div><div class="benchmark-scenario-value">'+pct(average)+'</div><div class="benchmark-scenario-info">중앙값 '+pct(mid)+' · 확인 '+valid.length+'개사 / 선정 '+rows.length+'개사</div><p class="fine">'+esc(describe(criteria))+'</p></div></div>'
-  +(delta!==null?'<p class="benchmark-delta">B - A 평균 차이: <strong>'+(delta>0?"+":"")+delta.toFixed(2)+'%p</strong> · 표본 수 변화 '+(rows.length-baseline.length)+'개사</p>':"")+'</section>';
+ const rows=feeRows(1),b=rates(rows,"base_fee_pct"),m=mean(b);
+ let a='<div class="demo"><span class="dot"></span>'+(feeStatus==="ok"?"선택 조건에 해당하는 IPO 전체 자동 포함 · 기본수수료 미입력 기업은 평균에서 제외":feeStatus==="loading"?"IPO DB 불러오는 중":"DB를 불러오지 못했습니다.")+'</div>';
+ a+='<section class="card fee-section"><div class="table-head"><div><h2>01. 비교기업 조건 설정</h2><p>필터와 범위를 조정하면 해당 기준을 충족하는 기업을 모두 포함합니다.</p></div><button class="action" id="feeReset">초기화</button></div>';
+ a+='<div class="fee-form fee-simple-filters">'
+  +opt("market","시장",["코스피","코스닥"])
+  +inp("from","상장일 시작","date")+inp("to","상장일 종료","date")
+  +opt("industry","업종",["바이오","비바이오"])
+  +opt("track","상장트랙",unique(["일반","기술특례",...fee.map(track)]))
+  +opt("broker","인수단 (대표·공동·인수)",unique(fee.flatMap(allBrokers)))
+  +opt("affiliate","계열사",unique(fee.map(aff)))
+  +'</div>';
+ // Amount and market-cap ranges are the only sliders; other filters stay as they were.
+ a+='<div class="fee-ranges">'+feeRangePanel("amount","공모금액",5000,50)+feeRangePanel("cap","시가총액",100000,500)+'</div>';
+ const lowAmount=n(f("amountMin")),highAmount=n(f("amountMax")),lowCap=n(f("capMin")),highCap=n(f("capMax"));
+ if(lowAmount!==null&&highAmount!==null&&lowAmount>highAmount||lowCap!==null&&highCap!==null&&lowCap>highCap||f("from")&&f("to")&&f("from")>f("to"))
+   a+='<div class="fee-range-warning" role="alert">최소값이 최대값보다 크거나 상장일 범위가 올바르지 않습니다. 조건을 확인해주세요.</div>';
+ a+='</section>';
+ a+='<div class="kpis">'+metric("평균 기본수수료율",pct(m),"수수료율 확인 "+b.length+"개사",0)
+  +metric("중앙값",pct(median(b)),"확인 기업 기준",1)
+  +metric("비교기업 수",rows.length+"개사","선정 기준 일괄 적용",2)
+  +metric("수수료 미입력",rows.length-b.length+"개사","평균 계산에서 제외",3)+'</div>';
  let width=Number(f("width","1")),threshold=n(f("threshold","4"));if(![.5,1,2].includes(width))width=1;if(threshold!==null&&(threshold<0||threshold>20))threshold=null;
- const group=f("group","industry"),at=threshold===null?null:valid.filter(v=>v<=threshold).length;
- html+='<section class="card fee-section"><div class="table-head"><div><h2>04. 선정 집단 수수료율 분포</h2><p>현재 조건에 포함된 전체 기업의 기본수수료율 분포를 확인합니다.</p></div></div><div class="fee-form analysis-form"><label>분포 구간<select data-fee="width">'+[.5,1,2].map(x=>'<option value="'+x+'" '+(width===x?"selected":"")+'>'+x+'%p</option>').join("")+'</select></label>'+inp("threshold","비교 기준 요율 (%)","number","4")+'<label>추가 비교 기준<select data-fee="group">'+Object.entries(fields).map(([k,v])=>'<option value="'+k+'" '+(k===group?"selected":"")+'>'+v+'</option>').join("")+'</select></label></div><div class="fine">평균 '+pct(average)+' · 중앙값 '+pct(mid)+(at!==null&&valid.length?' · 기준 '+pct(threshold)+' 이하 '+at+'개사 ('+pct(at/valid.length*100)+')':"")+' · 확인 '+valid.length+'개사</div><div class="chart-scroll">'+(valid.length?distribution(valid,width,threshold,"#009178"):'<div class="empty">확인된 수수료율이 없습니다.</div>')+'</div></section>';
- html+='<div class="chart-grid equal">'+card(fields[group]+"별 평균 수수료율","현재 조건 해당 기업 전체 · 확인 표본 단순평균",feeBars(rows,group)+'<details class="viz-details"><summary>상세 통계</summary>'+grouped(rows,group)+'</details>')+card("공모규모별 기본수수료율","공모금액 구간별 평균 및 표본 수",feeBars(rows,"amount")+'<details class="viz-details"><summary>상세 통계</summary>'+grouped(rows,"amount")+'</details>')+'</div>';
- html+='<section class="card"><div class="table-head"><div><h2>05. 조건에 해당하는 전체 비교기업</h2><p>기업별 임의 추가·제외 없이 선정 기준과 일치하는 기업을 모두 보여줍니다. 미입력 기본수수료율은 평균에서만 제외합니다.</p></div><div class="fee-add"><select data-fee="sort"><option value="date">상장일 최신순</option><option value="cap" '+(f("sort")==="cap"?"selected":"")+'>시가총액순</option><option value="amount" '+(f("sort")==="amount"?"selected":"")+'>공모금액순</option></select><button class="action" id="feeCsv" '+(!rows.length?"disabled":"")+'>CSV 다운로드</button></div></div>'+feeList(rows,1)+'</section>';
- return html
+ const group=f("group","industry"),at=threshold===null?null:b.filter(v=>v<=threshold).length;
+ a+='<section class="card fee-section"><div class="table-head"><div><h2>02. 수수료 분포 및 평균 비교</h2><p>선정한 기업의 기본수수료율 분포와 구간별 평균을 확인합니다.</p></div></div>'
+  +'<div class="fee-form analysis-form"><label>분포 구간<select data-fee="width">'+[.5,1,2].map(x=>'<option value="'+x+'" '+(width===x?"selected":"")+'>'+x+'%p</option>').join("")+'</select></label>'
+  +inp("threshold","비교 기준 요율 (%)","number","4")
+  +'<label>평균 비교 기준<select data-fee="group">'+Object.entries(fields).map(([k,v])=>'<option value="'+k+'" '+(k===group?"selected":"")+'>'+v+'</option>').join("")+'</select></label></div>'
+  +'<div class="fine">평균 '+pct(m)+' · 중앙값 '+pct(median(b))+(b.length&&at!==null?' · 기준 '+pct(threshold)+' 이하 '+at+'개사 ('+pct(at/b.length*100)+')':"")+' · 요율 확인 '+b.length+'개사</div>'
+  +'<div class="chart-scroll">'+(b.length?distribution(b,width,threshold,"#009178"):'<div class="empty">확인된 기본수수료율이 없습니다.</div>')+'</div></section>';
+ a+='<div class="chart-grid equal">'
+  +card(fields[group]+"별 평균 수수료율","선정한 기업 · 기본수수료율 평균",feeBars(rows,group)+'<details class="viz-details"><summary>상세 통계</summary>'+grouped(rows,group)+'</details>')
+  +card("공모규모별 기본수수료율","공모금액 구간별 평균 및 표본 수",feeBars(rows,"amount")+'<details class="viz-details"><summary>상세 통계</summary>'+grouped(rows,"amount")+'</details>')+'</div>';
+ a+='<section class="card"><div class="table-head"><div><h2>03. 최종 비교기업 리스트</h2><p>선정된 기준을 충족하는 전체 기업 · 개별 추가·제외 없이 자동 선정</p></div><div class="fee-add">'
+  +'<select data-fee="sort"><option value="date">상장일 최신순</option><option value="cap" '+(f("sort")==="cap"?"selected":"")+'>시가총액순</option><option value="amount" '+(f("sort")==="amount"?"selected":"")+'>공모금액순</option></select>'
+  +'<button class="action" id="feeCsv" '+(!rows.length?"disabled":"")+'>CSV 다운로드</button></div></div>'+feeList(rows,1)+'</section>';
+ return a
 }
 function feeEvents(p){
  if(p===0)el("content").querySelectorAll("[data-overview-market]").forEach(x=>x.onclick=()=>{overviewMarket=x.dataset.overviewMarket;render()});
  el("content").querySelectorAll("[data-fee]").forEach(x=>{
-   if(x.dataset.fee==="threshold"&&feeForm.threshold===undefined)x.value="4";
-   x.addEventListener("change",()=>{feeForm[x.dataset.fee]=x.value;render()})
+  if(x.dataset.fee==="threshold"&&feeForm.threshold===undefined)x.value="4";
+  x.addEventListener("change",()=>{feeForm[x.dataset.fee]=x.value;render()})
  });
  if(p===1){
-  el("feeReset").onclick=()=>{feeForm={};benchmarkBaseline=null;render()};
-  el("benchmarkSave").onclick=()=>{benchmarkBaseline={...benchmarkCriteria()};render()};
-  const clear=el("benchmarkClear");if(clear)clear.onclick=()=>{benchmarkBaseline=null;render()};
+  el("feeReset").onclick=()=>{feeForm={};render()};
   el("content").querySelectorAll("[data-range]").forEach(x=>{
-   x.addEventListener("input",()=>{const label=el("content").querySelector('[data-bound-label="'+x.dataset.range+'"]');if(label)label.textContent=x.dataset.range==="amountMax"&&Number(x.value)>=5000?"상한 없음":Number(x.value).toLocaleString("ko-KR")+"억원"});
-   x.addEventListener("change",()=>{const value=Number(x.value);feeForm[x.dataset.range]=x.dataset.range==="amountMax"&&value>=5000||x.dataset.range==="amountMin"&&value===0?"":String(value);render()})
-  });
+   const k=x.dataset.range,max=Number(x.max),isUpper=k.endsWith("Max");
+   x.addEventListener("input",()=>{
+    const label=el("content").querySelector('[data-bound-label="'+k+'"]');
+    if(label)label.textContent=Number(x.value)===max&&isUpper?"상한 없음":Number(x.value)===0&&!isUpper?"최소 제한 없음":Number(x.value).toLocaleString("ko-KR")+"억원";
+   });
+   x.addEventListener("change",()=>{
+    const v=Number(x.value);
+    feeForm[k]=(isUpper&&v===max||!isUpper&&v===0)?"":String(v);
+    const sibling=k.replace(isUpper?/Max$/:/Min$/,isUpper?"Min":"Max"),other=n(f(sibling));
+    if(other!==null&&(isUpper?v<other:v>other))feeForm[sibling]=String(v);
+    render()
+   })
+  })
  }
  el("feeCsv").onclick=()=>{const cols=["company_name","listing_date","market","industry","industry_group","main_products","listing_track","lead_underwriter_1","lead_underwriter_2","lead_underwriter_short","co_underwriter_short","other_underwriter_short","co_underwriters","other_underwriters","offering_amount_100m","listing_market_cap_100m","underwriting_fee_100m","underwriting_amount_100m","mandatory_underwriting_amount_krw","additional_mandatory_acquisition_krw","mandatory_acquisition_total_krw","total_acquisition_amount_krw","denominator_evidence","denominator_status","base_fee_pct","effective_fee_pct","fee_gap_pct","performance_fee_reflected_pct","performance_fee_contract_pct","performance_fee_cap_pct","performance_fee_amount_krw","performance_fee_rule","fee_review_remark","performance_fee_source","performance_fee_scope","lead_effective_pct","co_effective_pct","other_effective_pct","exception_type","review_note","reported_underwriting_amount_krw","reported_offering_amount_krw","reported_underwriting_fee_text","original_offering_amount_100m","verification_status","verification_scope","source_url"],quote=v=>'"'+String(v??"").replace(/"/g,'""').replace(/^[=+@-](?=\D)/,"'$&")+'"',csv="\uFEFF"+[cols.join(","),...feeRows(p).map(r=>cols.map(k=>quote(r[k])).join(","))].join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="ipo_fee_comparables.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 }
