@@ -245,12 +245,12 @@ function feeBars(rows,field,kind="base_fee_pct"){
 function opt(k,label,values){return '<label>'+label+'<select data-fee="'+k+'"><option value="">전체</option>'+values.map(x=>'<option value="'+esc(x)+'" '+(f(k)===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></label>'}
 function listingDateBounds(market){
  // Derive allowed calendar dates directly from the currently loaded IPO companies.
- const dates=benchmarkPool().filter(r=>!market||r.market===market).map(r=>String(r.listing_date||"")).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+ const dates=benchmarkPool().filter(r=>!market||r.market===market).map(r=>String(r.listing_date||"")).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
  return {min:dates[0]||"",max:dates.at(-1)||""}
 }
 function normalizeFeeDate(k,bounds){
  const v=String(f(k)||"").trim();
- return /^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&(!bounds.min||v>=bounds.min)&&(!bounds.max||v<=bounds.max)?v:""
+ return /^\d{4}-\d{2}-\d{2}$/.test(v)&&(!bounds.min||v>=bounds.min)&&(!bounds.max||v<=bounds.max)?v:""
 }
 function constrainFeeDates(){
  const bounds=listingDateBounds(f("market"));
