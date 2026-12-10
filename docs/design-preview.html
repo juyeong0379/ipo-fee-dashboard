@@ -139,6 +139,7 @@ tbody tr:hover,.overview-table tbody tr:hover,.fee-theme .fee-table tbody tr:hov
 .fee-range-inputs label{color:#426257;font-weight:650}
 .fee-range-inputs input{background:white!important;color:#20342F;border:1px solid #CBDAD3;border-radius:6px}
 .fee-range-panel .fine{color:#667D72;line-height:1.5;font-size:10px}
+.fee-listing-date-note{margin:10px 0 0;font-size:11px;color:#526A60;line-height:1.6}.fee-listing-date-note strong{color:#007E6A;font-variant-numeric:tabular-nums}
 .fee-range-warning{margin:13px 0 0;padding:10px 12px;border:1px solid #D9B6A7;border-radius:8px;background:#FEF7F3;color:#914D36;font-size:12px}
 @media(max-width:1050px){.fee-simple-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.fee-ranges,.fee-simple-filters{grid-template-columns:1fr}}
@@ -242,7 +243,26 @@ function feeBars(rows,field,kind="base_fee_pct"){
  return out+'</svg></div>';
 }
 function opt(k,label,values){return '<label>'+label+'<select data-fee="'+k+'"><option value="">전체</option>'+values.map(x=>'<option value="'+esc(x)+'" '+(f(k)===x?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></label>'}
-function inp(k,label,type="text",placeholder=""){return '<label>'+label+'<input data-fee="'+k+'" type="'+type+'" value="'+esc(f(k))+'" placeholder="'+esc(placeholder)+'" '+(type==="number"?'min="0" step="any"':"")+'></label>'}
+function listingDateBounds(market){
+ // Derive allowed calendar dates directly from the currently loaded IPO companies.
+ const dates=benchmarkPool().filter(r=>!market||r.market===market).map(r=>String(r.listing_date||"")).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+ return {min:dates[0]||"",max:dates.at(-1)||""}
+}
+function normalizeFeeDate(k,bounds){
+ const v=String(f(k)||"").trim();
+ return /^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&(!bounds.min||v>=bounds.min)&&(!bounds.max||v<=bounds.max)?v:""
+}
+function constrainFeeDates(){
+ const bounds=listingDateBounds(f("market"));
+ for(const k of ["from","to"]){if(f(k)&&normalizeFeeDate(k,bounds)!==f(k))delete feeForm[k]}
+ return bounds
+}
+function inp(k,label,type="text",placeholder=""){
+ const isDate=type==="date",bounds=isDate?listingDateBounds(f("market")):null;
+ const value=isDate?normalizeFeeDate(k,bounds):f(k);
+ const attrs=isDate?'min="'+esc(bounds.min)+'" max="'+esc(bounds.max)+'"':type==="number"?'min="0" step="any"':"";
+ return '<label>'+label+'<input data-fee="'+k+'" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" '+attrs+'></label>'
+}
 // All companies satisfying exactly the same objective criteria are included.
 // Scenario A is a snapshot of criteria, never a handpicked company list.
 const benchmarkKeys=["market","from","to","industry","track","broker","affiliate","amountMin","amountMax","capMin","capMax"];
@@ -302,6 +322,7 @@ function feeRangePanel(field,title,sliderMax,step){
 }
 function feePage(p){
  if(p===0)return marketOverview();
+ const dateBounds=constrainFeeDates();
  const rows=feeRows(1),b=rates(rows,"base_fee_pct"),m=mean(b);
  let a='<div class="demo"><span class="dot"></span>'+(feeStatus==="ok"?"선택 조건에 해당하는 IPO 전체 자동 포함 · 기본수수료 미입력 기업은 평균에서 제외":feeStatus==="loading"?"IPO DB 불러오는 중":"DB를 불러오지 못했습니다.")+'</div>';
  a+='<section class="card fee-section"><div class="table-head"><div><h2>01. 비교기업 조건 설정</h2><p>필터와 범위를 조정하면 해당 기준을 충족하는 기업을 모두 포함합니다.</p></div><button class="action" id="feeReset">초기화</button></div>';
@@ -313,6 +334,7 @@ function feePage(p){
   +opt("broker","인수단 (대표·공동·인수)",unique(fee.flatMap(allBrokers)))
   +opt("affiliate","계열사",unique(fee.map(aff)))
   +'</div>';
+ a+='<p class="fee-listing-date-note">상장일 선택 가능 기간: <strong>'+(dateBounds.min?esc(dateBounds.min)+" ~ "+esc(dateBounds.max):"데이터 불러오는 중")+'</strong> · 미선택 시 전체 기간을 조회합니다.</p>';
  // Amount and market-cap ranges are the only sliders; other filters stay as they were.
  a+='<div class="fee-ranges">'+feeRangePanel("amount","공모금액",5000,50)+feeRangePanel("cap","시가총액",100000,500)+'</div>';
  const lowAmount=n(f("amountMin")),highAmount=n(f("amountMax")),lowCap=n(f("capMin")),highCap=n(f("capMax"));
@@ -343,7 +365,15 @@ function feeEvents(p){
  if(p===0)el("content").querySelectorAll("[data-overview-market]").forEach(x=>x.onclick=()=>{overviewMarket=x.dataset.overviewMarket;render()});
  el("content").querySelectorAll("[data-fee]").forEach(x=>{
   if(x.dataset.fee==="threshold"&&feeForm.threshold===undefined)x.value="4";
-  x.addEventListener("change",()=>{feeForm[x.dataset.fee]=x.value;render()})
+  x.addEventListener("change",()=>{
+   const k=x.dataset.fee;
+   if(x.type==="date"){
+    const bounds=listingDateBounds(f("market"));
+    feeForm[k]=x.value&&x.validity.valid&&(!bounds.min||x.value>=bounds.min)&&(!bounds.max||x.value<=bounds.max)?x.value:"";
+   }else feeForm[k]=x.value;
+   if(k==="market")constrainFeeDates();
+   render()
+  })
  });
  if(p===1){
   el("feeReset").onclick=()=>{feeForm={};render()};
