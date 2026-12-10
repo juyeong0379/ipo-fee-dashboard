@@ -90,4 +90,28 @@ assert(rendered.includes("비바이오"),"Bio/non-bio must be separate beside tr
 assert(rendered.includes("최대 1.0%"),"Performance limit must use Excel, not old DART value");
 assert.equal((rendered.match(/<th(?=[ >])/g)||[]).length,15,"15 header columns expected");
 assert.equal((rendered.match(/<td/g)||[]).length,15,"15 data columns expected");
+
+const dateFnSource=html.slice(html.indexOf("function listingDateBounds("),html.indexOf("const benchmarkKeys=",html.indexOf("function listingDateBounds(")));
+assert(dateFnSource.includes("function constrainFeeDates()"),"Calendar bounds must be based on actual IPO data");
+const dates={feeForm:{market:"코스닥",from:"0002-01-01",to:"2026-10-31"},benchmarkPool:()=>db.records,esc:v=>String(v)};
+dates.f=(k,d="")=>dates.feeForm[k]??d;
+vm.createContext(dates);vm.runInContext(dateFnSource,dates);
+assert.equal(dates.listingDateBounds("코스닥").min,"2024-01-24");
+assert.equal(dates.listingDateBounds("코스닥").max,"2026-11-30");
+assert.equal(dates.listingDateBounds("코스피").min,"2022-01-27");
+assert.equal(dates.listingDateBounds("코스피").max,"2026-03-05");
+dates.constrainFeeDates();
+assert.equal(dates.feeForm.from,undefined,"The year 0002 must never survive as a filter");
+assert.equal(dates.feeForm.to,"2026-10-31");
+const dateHTML=dates.inp("from","상장일 시작","date");
+assert(dateHTML.includes('min="2024-01-24"')&&dateHTML.includes('max="2026-11-30"')&&dateHTML.includes('value=""'));
+dates.feeForm.market="코스피";
+dates.feeForm.from="2022-01-27";
+dates.feeForm.to="2026-11-30";
+dates.constrainFeeDates();
+assert.equal(dates.feeForm.from,"2022-01-27");
+assert.equal(dates.feeForm.to,undefined,"Date after the KOSPI dataset end must be cleared");
+dates.feeForm.market="코스닥";dates.constrainFeeDates();
+assert.equal(dates.feeForm.from,undefined,"KOSPI dates older than KOSDAQ data must be cleared on market switch");
+assert(html.includes("상장일 선택 가능 기간"));
 console.log("PASS: original simple Custom Analysis, amount/market-cap sliders, criterion-matched companies and no manual selection");
