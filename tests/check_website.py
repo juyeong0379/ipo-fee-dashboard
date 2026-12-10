@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import json
 import zipfile
+from io import BytesIO
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1] / "docs"
@@ -39,6 +40,7 @@ for path in ("data.json", "review.json"):
 assert (root / "ipo_master.csv").is_file()
 subprocess.run(["node", str(root.parent / "tests" / "test_selection_ui.js")], check=True)
 subprocess.run(["node", "--check", str(root / "ppt-export.js")], check=True)
+subprocess.run(["node", "--check", str(root / "ppt-native-chart.js")], check=True)
 with tempfile.TemporaryDirectory() as tmp:
     ppt = Path(tmp) / "export.pptx"
     subprocess.run(["node", str(root.parent / "tests" / "test_ppt_export.js"), str(ppt)], check=True)
@@ -48,4 +50,17 @@ with tempfile.TemporaryDirectory() as tmp:
         for filename in z.namelist():
             if filename.endswith((".xml", ".rels")):
                 ET.fromstring(z.read(filename))
+        chart_files = [name for name in z.namelist() if name.startswith("ppt/charts/chart") and name.endswith(".xml")]
+        embedded = [name for name in z.namelist() if name.startswith("ppt/embeddings/") and name.endswith(".xlsx")]
+        assert chart_files and len(chart_files) == len(embedded), (chart_files, embedded)
+        for name in embedded:
+            with zipfile.ZipFile(BytesIO(z.read(name))) as workbook:
+                assert workbook.testzip() is None
+                assert {"xl/workbook.xml", "xl/worksheets/sheet1.xml"} <= set(workbook.namelist())
+                for x in workbook.namelist():
+                    if x.endswith((".xml", ".rels")):
+                        ET.fromstring(workbook.read(x))
+                sheet = ET.fromstring(workbook.read("xl/worksheets/sheet1.xml"))
+                ns = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+                assert len(sheet.findall("x:sheetData/x:row", ns)) > 1
 print("PASS: homepage JavaScript, selection behaviour, dataset files and PowerPoint export")
