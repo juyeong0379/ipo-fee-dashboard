@@ -88,6 +88,6 @@ const rendered=renderTable([company],1);
 assert(rendered.includes("통신 및 방송 장비 제조업"),"Restored detailed industry must be visible");
 assert(rendered.includes("비바이오"),"Bio/non-bio must be separate beside track");
 assert(rendered.includes("최대 1.0%"),"Performance limit must use Excel, not old DART value");
-assert.equal((rendered.match(/<th/g)||[]).length,15,"15 header columns expected");
+assert.equal((rendered.match(/<th(?=[ >])/g)||[]).length,15,"15 header columns expected");
 assert.equal((rendered.match(/<td/g)||[]).length,15,"15 data columns expected");
 console.log("PASS: original simple Custom Analysis, amount/market-cap sliders, criterion-matched companies and no manual selection");
