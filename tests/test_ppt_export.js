@@ -19,6 +19,16 @@ vm.createContext(sandbox);vm.runInContext(source,sandbox);
 (async()=>{
  const overview=sandbox.pptModels(0),comparison=sandbox.pptModels(1);
  assert.equal(overview.models.length,5);assert.equal(comparison.models.length,3);
+ assert.equal(comparison.models[1].kind,"column");
+ assert.equal(comparison.models[2].kind,"column");
+ const feeChartFns=html.slice(html.indexOf('function feeBars('),html.indexOf('function opt(',html.indexOf('function feeBars(')));
+ const chartSandbox={groupsFor:sandbox.groupsFor,rates,mean,pct,fields:sandbox.fields,esc:s=>String(s)};
+ vm.createContext(chartSandbox);vm.runInContext(feeChartFns,chartSandbox);
+ const plotted=chartSandbox.feeBars(fixture.slice(0,2),"amount");
+ assert(plotted.includes('<svg')&&plotted.includes('<rect')&&plotted.includes('stroke-dasharray'));
+ assert(plotted.includes('6')===false || plotted.includes('role="img"'));
+ assert(plotted.includes('n=2'));
+ assert(!plotted.includes('horizontal-list'));
  assert.deepEqual(overview.models.slice(0,4).map(m=>m.title),["공모금액별 평균 수수료율","시가총액별 평균 수수료율","연도별 평균 수수료율","기본수수료율 분포"]);
  assert(!html.includes("시가총액 상위 IPO 사례"));
  assert(!html.includes("기본수수료율 상위 5개사"));
