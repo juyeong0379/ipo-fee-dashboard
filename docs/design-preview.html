@@ -113,6 +113,42 @@ tbody tr:hover,.overview-table tbody tr:hover,.fee-theme .fee-table tbody tr:hov
 .fee-column-chart svg{display:block;max-width:none;height:auto}
 .chart-grid.equal .card:has(.fee-column-chart){min-width:0}
 @media(min-width:900px){.chart-grid.equal .card .fee-column-chart svg{min-width:540px}}
+
+/* Benchmark simulator: rule-based cohort selection (no manual security picking). */
+.benchmark-setup{padding:22px!important}
+.benchmark-condition-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(340px,.94fr);gap:18px;margin-top:16px}
+.benchmark-conditions,.benchmark-range-panel{border:1px solid #D9E6DF;border-radius:10px;background:#FBFDFB;padding:16px;min-width:0}
+.benchmark-label{font-weight:800;font-size:13px;color:#27473B;margin-bottom:13px}
+.benchmark-main-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.benchmark-setup .fee-form label{color:#344F44;font-weight:650}
+.benchmark-setup .fee-form input,.benchmark-setup .fee-form select{border:1px solid #CBDAD3;background:#FFFFFF;color:#20342F;border-radius:7px}
+.benchmark-detail{margin-top:13px;border-top:1px solid #E2EAE6;padding-top:10px}
+.benchmark-detail>summary{cursor:pointer;font-weight:650;font-size:12px;color:#315F50}
+.benchmark-detail .fee-form{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.benchmark-selected-range{font-size:18px;font-weight:800;color:#007968;margin-bottom:12px}
+.benchmark-slider-line{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.benchmark-slider-line label{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#37594B;font-weight:650;font-size:12px}
+.benchmark-slider-line label b{color:#007968;font-variant-numeric:tabular-nums}
+.benchmark-slider-line input[type=range]{appearance:auto;width:100%;accent-color:#009178;cursor:pointer}
+.benchmark-range-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:8px 0!important}
+.benchmark-range-panel .fine{font-size:11px;line-height:1.6;color:#607C70}
+.benchmark-warning{border:1px solid #D9B6A7;background:#FEF7F3;color:#914D36;border-radius:8px;margin:12px 0 0;padding:10px;font-size:12px}
+.benchmark-kpis .kpi{min-height:115px}
+.benchmark-sensitivity .benchmark-trend-chart{max-width:100%;overflow-x:auto}
+.benchmark-trend-chart svg{display:block;max-width:none;height:auto}
+.benchmark-comparison .table-head{gap:10px;flex-wrap:wrap}
+.benchmark-actions{display:flex;gap:8px;flex-wrap:wrap}
+.benchmark-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.benchmark-scenario{border:1px solid #D9E6DF;border-radius:10px;background:#F9FCFA;padding:17px;min-width:0}
+.benchmark-scenario-name{font-size:12px;color:#405E52;font-weight:750}
+.benchmark-scenario-value{font-size:30px;font-weight:800;color:#009178;margin:9px 0}
+.benchmark-scenario-info{font-size:12px;color:#344F44;line-height:1.5}
+.benchmark-scenario p.fine{margin:9px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.benchmark-placeholder{margin-top:14px;font-size:13px;line-height:1.65;color:#667D72;min-height:62px}
+.benchmark-delta{margin:14px 0 0;padding:10px 12px;background:#EAF6F1;border-radius:7px;font-size:12px;color:#30584A}
+.benchmark-delta strong{color:#006F60}
+@media(max-width:1100px){.benchmark-condition-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.benchmark-setup{padding:14px!important}.benchmark-main-fields,.benchmark-detail .fee-form,.benchmark-range-fields,.benchmark-scenarios{grid-template-columns:1fr!important}}
 </style></head><body><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a6c0af" stroke-width="1.6"><path d="M4 19V5h16M7 15l4-5 4 3 5-6M17 7h3v3"/></svg></div><div><strong>IPO LAB</strong><small>ECM INTELLIGENCE</small></div></div><div class="nav-label">WORKSPACE</div><nav id="nav"></nav><div class="side-foot">DESIGN PREVIEW / 01<br>IPO PROPOSAL SUPPORT</div></aside><main class="workspace"><header class="topbar"><button class="hamb" id="hamb" aria-label="메뉴">☰</button><div class="crumb" id="crumb"></div><div class="top-right"><span id="updated" class="updated">DB 업데이트 · 확인 중</span><span class="tag">DESIGN PREVIEW</span><a class="old" href="./index.html">기존 서비스 ↗</a></div></header><section class="heading"><div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="desc"></p></div><div class="filters" id="globalFilters"><select id="year" aria-label="기간"><option value="all">최근 5개년</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select><select id="market" aria-label="시장"><option value="all">전체 시장</option><option>코스피</option><option>코스닥</option></select></div></section><div id="content"></div><div class="footer">IPO LAB · 디자인 검토용 비공식 시안 / 기존 홈페이지와 별도 운영 · 표본 데이터는 실제 실적이 아님</div></main></div><script src="./ppt-export.js?v=2"></script>
 <script src="./ppt-native-chart.js?v=1"></script><script>
 "use strict";
