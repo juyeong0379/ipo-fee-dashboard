@@ -38,6 +38,22 @@ for path in ("data.json", "review.json"):
     data = json.loads((root / path).read_text(encoding="utf-8"))
     assert isinstance(data.get("records"), list), path
 assert (root / "ipo_master.csv").is_file()
+master = json.loads((root / "data.json").read_text(encoding="utf-8"))
+assert len(master["records"]) == 278, "208 original records + 70 new KOSDAQ 2023 IPOs"
+codes = [r["stock_code"] for r in master["records"]]
+assert len(codes) == len(set(codes)), "IPO stock codes must be unique"
+kosdaq_2023 = [r for r in master["records"] if r["market"] == "코스닥" and r["listing_date"].startswith("2023")]
+assert len(kosdaq_2023) == 70
+assert all(r.get("base_fee_pct") is not None and r.get("industry") for r in kosdaq_2023)
+assert {r["stock_code"] for r in kosdaq_2023}.issubset(set(codes))
+assert (root / "ipo_2023_workbook_source.tsv").is_file()
+import csv
+with (root / "ipo_master.csv").open("r", encoding="utf-8-sig", newline="") as source:
+    csv_rows = list(csv.DictReader(source))
+assert len(csv_rows) == 278
+assert len({r["stock_code"] for r in csv_rows}) == 278
+assert {r["stock_code"] for r in csv_rows} == set(codes)
+print("PASS: 2023 IPO imported, 278 unique securities, CSV / JSON agreement")
 subprocess.run(["node", str(root.parent / "tests" / "test_selection_ui.js")], check=True)
 subprocess.run(["node", str(root.parent / "tests" / "test_benchmark_simulator.js")], check=True)
 subprocess.run(["node", "--check", str(root / "ppt-export.js")], check=True)
