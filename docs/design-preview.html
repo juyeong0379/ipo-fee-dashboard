@@ -175,7 +175,7 @@ const groups=[{"name":"HANA-IPO Track Record","label":"하나증권 IPO 수행 �
 const icons=['<path d="M3 20h18M5 17V8h4v9m3 0V4h4v13m3 0v-6"/>','<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.5"/>','<path d="M3 17l6-6 4 3 7-8m-5 0h5v5"/>','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8m-8 4h5"/>'];
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[i%4]+'</svg>';
 const el=id=>document.getElementById(id),esc=s=>String(s??"-").replace(/미확인/g,"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let pendingKospi=[],state=[0,0,0],fee=[],feeStatus="loading",feeDate="",feeTrack="all",feeQuery="",groupBy="amount",feeForm={},feeExcluded=new Set(),feeAdded=new Set(),benchmarkBaseline=null;
+let pendingKospi=[],state=[0,0,0],fee=[],feeStatus="loading",feeDate="",feeTrack="all",feeQuery="",groupBy="amount",feeForm={},feeExcluded=new Set(),feeAdded=new Set();
 const demo=Array.from({length:20},(_,i)=>({name:"가상기업 "+String.fromCharCode(65+i),year:2022+Math.floor(i/4),date:(2022+Math.floor(i/4))+"-"+String((i*3)%12+1).padStart(2,"0")+"-15",market:i%3===0?"코스피":"코스닥",track:i%3===1?"기술특례":"일반",industry:["소프트웨어","반도체","기계","바이오"][i%4],amount:120+(i*137)%1800,cap:700+(i*613)%9000,demand:180+(i*139)%1000,subscription:110+(i*191)%1600,price:8000+i*1500,band:["상단","밴드 내","상단 초과","하단"][i%4],ret:((i*17)%83)-20,ret3:((i*23)%95)-31,ret6:((i*31)%110)-39,review:35+(i*7)%62,lock:12+(i*7)%65,discount:18+i%7*3,broker:["하나증권(예시)","가상증권 A","가상증권 B"][i%3]}));
 const fmt=n=>Number(n).toLocaleString("ko-KR",{maximumFractionDigits:1}),avg=(a,k)=>a.length?a.reduce((s,r)=>s+r[k],0)/a.length:null;
 const n=v=>v===null||v===undefined||String(v).trim()===""?null:Number.isFinite(Number(v))?Number(v):null;
@@ -278,25 +278,6 @@ function benchmarkMatches(r,c){
  return true
 }
 function benchmarkPool(){return [...fee,...pendingKospi]}
-function benchmarkRangePoints(criteria){
- const lo=n(criteria.amountMin)??0,chosen=n(criteria.amountMax),limits=[100,300,500,1000,2000,3000,5000].filter(x=>x>lo);
- if(chosen!==null&&chosen>lo)limits.push(chosen);
- const uniqueLimits=[...new Set(limits)].sort((a,b)=>a-b);
- if(uniqueLimits.length>8){const std=uniqueLimits.filter(x=>x!==chosen).slice(0,7);if(chosen!==null)std.push(chosen);uniqueLimits.splice(0,uniqueLimits.length,...std.sort((a,b)=>a-b))}
- const out=uniqueLimits.map(max=>{const found=benchmarkPool().filter(r=>benchmarkMatches(r,{...criteria,amountMax:String(max)})),valid=rates(found,"base_fee_pct");return {label:fmt(max)+"억",amountMax:max,mean:mean(valid),median:median(valid),n:valid.length,total:found.length}});
- const complete=benchmarkPool().filter(r=>benchmarkMatches(r,{...criteria,amountMax:""})),valid=rates(complete,"base_fee_pct");
- out.push({label:"상한 없음",amountMax:null,mean:mean(valid),median:median(valid),n:valid.length,total:complete.length});
- return out
-}
-function benchmarkTrend(points){
- if(!points.length||!points.some(p=>p.mean!==null))return '<div class="empty">조건에 맞는 수수료율이 없습니다.</div>';
- const W=Math.max(610,points.length*94+55),L=46,R=W-22,T=35,B=196,dx=(R-L)/points.length,values=points.filter(p=>p.mean!==null).map(p=>p.mean),max=Math.max(1,Math.ceil(Math.max(...values)*1.18*2)/2),y=v=>B-v/max*(B-T);
- let out='<div class="benchmark-trend-chart"><svg viewBox="0 0 '+W+' 265" style="min-width:'+W+'px" role="img" aria-label="공모금액 상한 확대에 따른 평균 기본수수료율 변화">';
- for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);out+='<line x1="'+L+'" x2="'+R+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE5E1" stroke-dasharray="3 5"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="#52665E" font-size="10">'+pct(v)+'</text>'}
- let prior=null;points.forEach((p,i)=>{const x=L+dx*(i+.5);if(p.mean!==null){const yy=y(p.mean);if(prior)out+='<line x1="'+prior.x+'" y1="'+prior.y+'" x2="'+x+'" y2="'+yy+'" stroke="#009178" stroke-width="2.8"/>';out+='<circle cx="'+x+'" cy="'+yy+'" r="5" fill="#009178"><title>'+esc(p.label+" · 평균 "+pct(p.mean)+" · n="+p.n)+'</title></circle><text x="'+x+'" y="'+Math.max(12,yy-10)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#20342F">'+pct(p.mean)+'</text>';prior={x,y:yy}}else prior=null;
- out+='<text x="'+x+'" y="218" text-anchor="middle" font-size="10" fill="#40564D">'+esc(p.label)+'</text><text x="'+x+'" y="236" text-anchor="middle" font-size="10" fill="#667D72">n='+p.n+'</text>'});
- return out+'</svg></div>'
-}
 function feeRows(p){let rr=p===0?[...fee,...pendingKospi].filter(r=>(el("year").value==="all"||String(r.listing_date).startsWith(el("year").value))&&r.market===overviewMarket):benchmarkPool().filter(r=>benchmarkMatches(r,benchmarkCriteria()));return [...rr].sort((a,b)=>{let sk=f("sort","date");if(p===1&&sk==="cap")return (cap(b)??-1)-(cap(a)??-1);if(p===1&&sk==="amount")return (n(b.offering_amount_100m)??-1)-(n(a.offering_amount_100m)??-1);return String(b.listing_date).localeCompare(String(a.listing_date))})}
 function performanceDisplay(r){const v=rate(r,"performance_fee_reflected_pct");return v===null?"-":v===0?"-":pct(v)}
 function disclosureCell(r){const url=r.source_url||"";return /^https:\/\/dart\.fss\.or\.kr\/dsaf001\/main\.do\?rcpNo=\d{14}$/.test(url)?'<a class="dart-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(r.disclosure_link_status||"기존 등록 공시")+'">DART ↗</a>':'<a class="dart-search" href="https://dart.fss.or.kr/dsab001/main.do" target="_blank" rel="noopener noreferrer" title="'+esc(r.company_name+" · IPO 발행조건확정 신고서 접수번호 없음")+'">공시 검색 ↗</a>'}
@@ -358,9 +339,9 @@ function feePage(p){
    a+='<div class="fee-range-warning" role="alert">최소값이 최대값보다 크거나 상장일 범위가 올바르지 않습니다. 조건을 확인해주세요.</div>';
  a+='</section>';
  a+='<div class="kpis">'+metric("평균 기본수수료율",pct(m),"수수료율 확인 "+b.length+"개사",0)
-  +metric("중앙값",pct(median(b)),"확인 기업 기준",1)
-  +metric("비교기업 수",rows.length+"개사","선정 기준 일괄 적용",2)
-  +metric("수수료 미입력",rows.length-b.length+"개사","평균 계산에서 제외",3)+'</div>';
+  +metric("기본수수료 입력",b.length+"개사","평균에 포함",1)
+  +metric("기본수수료 미입력",(rows.length-b.length)+"개사","평균에서 제외",2)
+  +metric("비교기업 수",rows.length+"개사","조건 충족 기업 전체",3)+'</div>';
  let width=Number(f("width","1")),threshold=n(f("threshold","4"));if(![.5,1,2].includes(width))width=1;if(threshold!==null&&(threshold<0||threshold>20))threshold=null;
  const group=f("group","industry"),at=threshold===null?null:b.filter(v=>v<=threshold).length;
  a+='<section class="card fee-section"><div class="table-head"><div><h2>02. 수수료 분포 및 평균 비교</h2><p>선정한 기업의 기본수수료율 분포와 구간별 평균을 확인합니다.</p></div></div>'
@@ -433,12 +414,6 @@ function pptModels(p){
 
  }else{
   const kind=keys[0],group=f("group","industry");let width=Number(f("width","1")),threshold=n(f("threshold","4"));if(![.5,1,2].includes(width))width=1;if(threshold!==null&&(threshold<0||threshold>20))threshold=null;
-  const trend=benchmarkRangePoints(benchmarkCriteria());
-  if(trend.some(x=>x.mean!==null))models.push({title:"공모금액 상한 확대에 따른 평균 변화",subtitle:"다른 조건 고정 · 공모금액 상한 단계별 확대 · n=기본수수료 확인 기업",kind:"line",unit:"%",labels:trend.map(x=>x.label),counts:trend.map(x=>x.n),series:[{name:"평균 기본수수료율",values:trend.map(x=>x.mean)}]});
-  if(benchmarkBaseline){
-   const a=rates(benchmarkPool().filter(r=>benchmarkMatches(r,benchmarkBaseline)),"base_fee_pct"),b=rates(rr,"base_fee_pct");
-   if(a.length||b.length)models.push({title:"시나리오 A/B 평균 비교",subtitle:"저장된 A 기준과 현재 B 기준 · n=요율 확인 기업",kind:"column",unit:"%",labels:["A 저장 기준","B 현재 기준"],counts:[a.length,b.length],series:[{name:"평균 기본수수료율",values:[mean(a),mean(b)]}]})
-  }
   hist("수수료 분포 및 평균 비교",kind,width,threshold);
   horizontalGroup(fields[group]+"별 평균 수수료율",group,kind);
   horizontalGroup("공모규모별 기본수수료율","amount",keys[0]);
