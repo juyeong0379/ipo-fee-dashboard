@@ -1,0 +1,46 @@
+"use strict";
+const fs=require("fs"),vm=require("vm"),path=require("path"),assert=require("assert");
+const html=fs.readFileSync(path.join(__dirname,"../docs/design-preview.html"),"utf8");
+const start=html.indexOf("const benchmarkKeys="),end=html.indexOf("function performanceDisplay(",start);
+assert(start>=0&&end>start,"Benchmark rules missing");
+const records=[
+ {company_name:"바이오A",stock_code:"A",listing_date:"2026-01-05",market:"코스닥",industry_group:"바이오",listing_track:"일반",offering_amount_100m:150,listing_market_cap_100m:1700,base_fee_pct:3,lead_underwriters:["하나증권"]},
+ {company_name:"바이오B",stock_code:"B",listing_date:"2026-02-10",market:"코스닥",industry_group:"바이오",listing_track:"일반",offering_amount_100m:320,listing_market_cap_100m:2300,base_fee_pct:5,lead_underwriters:["한국투자증권"]},
+ {company_name:"바이오C",stock_code:"C",listing_date:"2026-03-02",market:"코스닥",industry_group:"비바이오",listing_track:"일반",offering_amount_100m:310,listing_market_cap_100m:2200,base_fee_pct:4,lead_underwriters:["하나증권"]},
+ {company_name:"바이오D",stock_code:"D",listing_date:"2026-04-02",market:"코스피",industry_group:"바이오",listing_track:"일반",offering_amount_100m:220,listing_market_cap_100m:4200,base_fee_pct:1,lead_underwriters:["하나증권"]},
+ {company_name:"바이오E",stock_code:"E",listing_date:"2026-05-11",market:"코스닥",industry_group:"바이오",listing_track:"일반",offering_amount_100m:330,listing_market_cap_100m:2500,base_fee_pct:null,lead_underwriters:["하나증권"],verification_status:"needs_review"}
+];
+const fee=records.slice(0,4),pendingKospi=records.slice(4);
+const feeForm={market:"코스닥",industry:"바이오",amountMin:"100",amountMax:"350"};
+const n=x=>x===null||x===undefined||x===""?null:Number(x);
+const rate=(r,k)=>{const v=n(r[k]);return v!==null&&v>=0&&v<=20?v:null};
+const rates=(rows,k)=>rows.map(r=>rate(r,k)).filter(v=>v!==null),mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y);return (b[Math.floor((b.length-1)/2)]+b[Math.floor(b.length/2)])/2};
+const sandbox={fee,pendingKospi,feeForm,n,rate,rates,mean,median,
+ f:(k,d="")=>feeForm[k]??d,track:r=>r.listing_track,allBrokers:r=>r.lead_underwriters||[],
+ cap:r=>n(r.listing_market_cap_100m),aff:r=>r.affiliate_group||"",
+ fmt:x=>Number(x).toLocaleString("ko-KR"),pct:x=>x===null?"-":x.toFixed(1)+"%",
+ esc:s=>String(s),el:()=>({value:"all"}),overviewMarket:"코스닥"};
+vm.createContext(sandbox);vm.runInContext(html.slice(start,end),sandbox);
+const selected=sandbox.feeRows(1);
+assert.equal(selected.length,3,"All three objective matches, including pending-fee company, must be included");
+assert.equal(selected.map(x=>x.stock_code).sort().join(","),"A,B,E","Selection must not be handpicked");
+assert.equal(mean(rates(selected,"base_fee_pct")),4,"Unknown fee excluded from average but not cohort");
+assert.equal(rates(selected,"base_fee_pct").length,2);
+const frozen=sandbox.benchmarkCriteria();
+feeForm.amountMax="200";
+const narrowed=sandbox.feeRows(1);
+assert.equal(narrowed.map(x=>x.stock_code).join(","),"A");
+assert.equal(mean(rates(narrowed,"base_fee_pct")),3);
+assert.equal(sandbox.benchmarkPool().filter(x=>sandbox.benchmarkMatches(x,frozen)).length,3,"Saved A criteria must remain independent of B changes");
+const chart=sandbox.benchmarkRangePoints(sandbox.benchmarkCriteria());
+assert(chart.length>1&&chart.some(x=>x.amountMax===300));
+assert(chart.at(-1).amountMax===null);
+assert(chart.at(-1).total>=3);
+assert(sandbox.benchmarkTrend(chart).includes("<svg"));
+feeForm.amountMin="600";feeForm.amountMax="700";
+assert.equal(sandbox.feeRows(1).length,0);
+assert.equal(mean(rates(sandbox.feeRows(1),"base_fee_pct")),null,"No invented average for empty cohort");
+assert(!html.includes('id="feeAdd"')&&!html.includes('data-exclude="'),"No manual selection controls");
+assert(html.includes('id="benchmarkSave"')&&html.includes('data-range="amountMax"'));
+console.log("PASS: criteria-only cohort, pending-fee inclusion, stable A/B criteria, range sensitivity and no manual security selection");
