@@ -27,6 +27,9 @@ function slide(model,context,page,total){
  shape(.64,1.76,12.05,.018,C.grid);
  const scope=context.scope||"전체";
  text(scope,.64,1.84,12.05,.42,10,C.muted);
+ // Native Office chart exporter provides the data marks, axes, legends and labels.
+ // Do not draw the legacy shape chart beneath the real editable chart.
+ if(!model.nativeChartOnly){
  const endY=6.58;
  const legendY=2.33;
  if(series.length>1)series.forEach((s,i)=>{shape(.83+i*2.52,legendY+.06,.17,.17,colors[i%3]);text(s.name,.83+i*2.52+.25,legendY,2.2,.29,11,C.ink)});
@@ -55,6 +58,7 @@ function slide(model,context,page,total){
      text(String(cat)+(model.counts&&model.counts[i]!=null?"\nn="+model.counts[i]:""),l+dx*i-.015,b+.08,dx+.03,.53,cats.length>12?8:10,C.muted,false,"ctr");
    });
    if(model.kind==="hist"&&model.threshold!=null&&model.edges?.length){const lo=model.edges[0][0],hi=model.edges.at(-1)[1];if(model.threshold>=lo&&model.threshold<=hi){const x=l+(r-l)*(model.threshold-lo)/(hi-lo);for(let y=t;y<b;y+=.13)shape(x,y,.025,.075,C.deep);text("기준 "+label(model.threshold,"%"),Math.min(r-1.3,Math.max(l,x-.65)),t-.42,1.3,.24,9,C.deep,true,"ctr")}}
+ }
  }
  shape(.64,6.79,12.05,.014,C.grid);
  text("자료: KIND, DART  |  "+(context.provisional?"코스닥 잠정 수치 포함 · 공시 원문 검토 필요":"요율별 입력값 기준")+"  |  미입력 요율 평균 제외",.64,6.87,11.4,.22,9,C.muted);
