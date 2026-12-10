@@ -9,6 +9,11 @@ assert(html.includes('src="./ppt-export.js?v=2"'));
 assert(html.includes("installPptButtons(p)"));
 const helpers=html.slice(html.indexOf("const benchmarkKeys="),html.indexOf("function feeRows("));
 const source=html.slice(html.indexOf("function pptModels(p){"),html.indexOf("function installPptButtons(p){"));
+const histSource=html.slice(html.indexOf("function distribution("),html.indexOf("function scatter("));
+const renderedHistogram=vm.runInNewContext(histSource+';distribution([0.5,1,1.5,2,3,4.5,8],.5,null,"#009178")',{pct:n=>Number(n).toFixed(1)+"%"});
+const dimension=renderedHistogram.match(/viewBox="0 0 (\\d+) (\\d+)"/);
+assert(dimension&&Number(dimension[2])>=290&&Number(dimension[1])/Number(dimension[2])<3,"Fee histogram should not render as an overly flattened graphic");
+assert(renderedHistogram.includes('fill="#009178"'));
 const fixture=[
  {company_name:"가기업",listing_date:"2026-01-01",market:"코스닥",industry_group:"바이오",offering_amount_100m:150,listing_market_cap_100m:2500,effective_fee_pct:4.05,base_fee_pct:3,performance_fee_reflected_pct:1,verification_status:"review_provisional"},
  {company_name:"나기업",listing_date:"2026-02-01",market:"코스닥",industry_group:"SW",offering_amount_100m:250,listing_market_cap_100m:3500,effective_fee_pct:3.1,base_fee_pct:3,performance_fee_reflected_pct:null,verification_status:"review_provisional"},
