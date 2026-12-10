@@ -47,4 +47,10 @@ assert(!html.includes('id="feeAdd"')&&!html.includes('data-exclude="'),"No manua
 assert(!html.includes('id="benchmarkSave"')&&!html.includes("공모금액 상한 확대에 따른 평균 변화"),"No scenario or sensitivity UI");
 assert(html.includes('feeRangePanel("amount"')&&html.includes('feeRangePanel("cap"'));
 assert(html.includes('data-range="'+ "'+lowKey+'" + '"')&&html.includes('data-range="'+ "'+highKey+'" + '"'));
+const actualTrack=html.slice(html.indexOf("const track=r=>"),html.indexOf("const cap=r=>",html.indexOf("const track=r=>")));
+const mapped=vm.runInNewContext(actualTrack+";track({listing_track:'기술특례'})");
+assert.equal(mapped,"기술성장");
+for(const v of ["기술성장","기술성장특례","기술평가특례","일반"])assert.equal(vm.runInNewContext(actualTrack+";track({listing_track:"+JSON.stringify(v)+"})"),v==="일반"?"일반":"기술성장");
+assert(html.includes('opt("track","상장트랙",unique(["일반","기술성장",...fee.map(track)]))'));
+assert(!html.includes('unique(["일반","기술특례"'),"No duplicate technology track option");
 console.log("PASS: original simple Custom Analysis, amount/market-cap sliders, criterion-matched companies and no manual selection");
