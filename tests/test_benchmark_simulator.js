@@ -46,7 +46,21 @@ assert.equal(mean(rates(sandbox.feeRows(1),"base_fee_pct")),null,"No invented av
 assert(!html.includes('id="feeAdd"')&&!html.includes('data-exclude="'),"No manual selection controls");
 assert(!html.includes('id="benchmarkSave"')&&!html.includes("공모금액 상한 확대에 따른 평균 변화"),"No scenario or sensitivity UI");
 assert(html.includes('feeRangePanel("amount"')&&html.includes('feeRangePanel("cap"'));
-assert(html.includes('data-range="'+ "'+lowKey+'" + '"')&&html.includes('data-range="'+ "'+highKey+'" + '"'));
+assert(html.includes('data-range="'+ "'+lowKey+'" +'"')&&html.includes('data-range="'+ "'+highKey+'" +'"'));
+const rangeSource=html.slice(html.indexOf("function feeRangePanel("),html.indexOf("function feePage("));
+const drawRange=vm.runInNewContext(rangeSource+";feeRangePanel",{n,fmt:x=>Number(x).toLocaleString("ko-KR"),f:(k)=>feeForm[k]??"",inp:(k)=>'<input data-fee="'+k+'">'});
+const amountSlider=drawRange("amount","공모금액",5000,50);
+const capSlider=drawRange("cap","시가총액",100000,500);
+for(const rendered of [amountSlider,capSlider]){
+ assert.equal((rendered.match(/class="fee-dual-track"/g)||[]).length,1,"One physical track per metric");
+ assert.equal((rendered.match(/type="range"/g)||[]).length,2,"Two thumbs must share the same track");
+ assert(rendered.includes('class="fee-dual-min"')&&rendered.includes('class="fee-dual-max"'));
+ assert(rendered.includes('fee-range-inputs'),"Exact numeric input controls must stay");
+}
+assert(amountSlider.includes('data-range="amountMin"')&&amountSlider.includes('data-range="amountMax"'));
+assert(capSlider.includes('data-range="capMin"')&&capSlider.includes('data-range="capMax"'));
+assert(html.includes('Math.max(v,other):Math.min(v,other)'),"Slider handles must not cross");
+assert(html.includes('--low-pct')&&html.includes('--high-pct'),"Selected range should be shown on one track");
 const actualTrack=html.slice(html.indexOf("const track=r=>"),html.indexOf("const cap=r=>",html.indexOf("const track=r=>")));
 const mapped=vm.runInNewContext(actualTrack+";track({listing_track:'기술특례'})");
 assert.equal(mapped,"기술성장");
