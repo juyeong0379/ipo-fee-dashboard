@@ -7,6 +7,7 @@ const api=globalThis.IPOPptx;
 const html=fs.readFileSync(path.join(root,"design-preview.html"),"utf8");
 assert(html.includes('src="./ppt-export.js?v=2"'));
 assert(html.includes("installPptButtons(p)"));
+const helpers=html.slice(html.indexOf("const benchmarkKeys="),html.indexOf("function feeRows("));
 const source=html.slice(html.indexOf("function pptModels(p){"),html.indexOf("function installPptButtons(p){"));
 const fixture=[
  {company_name:"가기업",listing_date:"2026-01-01",market:"코스닥",industry_group:"바이오",offering_amount_100m:150,listing_market_cap_100m:2500,effective_fee_pct:4.05,base_fee_pct:3,performance_fee_reflected_pct:1,verification_status:"review_provisional"},
@@ -14,13 +15,15 @@ const fixture=[
  {company_name:"다기업",listing_date:"2026-03-01",market:"코스닥",industry_group:"SW",offering_amount_100m:350,listing_market_cap_100m:4500,effective_fee_pct:null,base_fee_pct:null,performance_fee_reflected_pct:null,verification_status:"needs_review"}
 ];
 const rate=(r,k)=>r[k]??null,rates=(rr,k)=>rr.map(r=>rate(r,k)).filter(v=>v!==null),mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,pct=v=>v===null?"-":v.toFixed(1)+"%";
-const sandbox={feeRows:p=>p===0?fixture:fixture.slice(0,2),overviewMarket:"코스닥",feeDate:"2026-12-02",el:()=>({value:"2026"}),feeAdded:new Set(),feeExcluded:new Set(),rate,rates,mean,pct,median:a=>mean(a),n:v=>v===null||v===""?null:Number(v),f:(k,d="")=>({rate:"effective_fee_pct",width:"1",threshold:"4",group:"industry",market:"코스닥"}[k]??d),fields:{industry:"업종",amount:"공모금액"},groupsFor:(rows,k)=>{const m=new Map;for(const r of rows){let label=k==="amount"?"100~300억":r.industry_group;if(!m.has(label))m.set(label,[]);m.get(label).push(r)}return [...m]}};
-vm.createContext(sandbox);vm.runInContext(source,sandbox);
+const sandbox={fee:fixture,benchmarkBaseline:null,feeRows:p=>p===0?fixture:fixture.slice(0,2),overviewMarket:"코스닥",feeDate:"2026-12-02",el:()=>({value:"2026"}),feeAdded:new Set(),feeExcluded:new Set(),rate,rates,mean,pct,median:a=>mean(a),n:v=>v===null||v===""?null:Number(v),fmt:n=>Number(n).toLocaleString("ko-KR"),esc:s=>String(s),cap:r=>r.listing_market_cap_100m,aff:r=>r.affiliate_group||"",track:r=>r.listing_track,allBrokers:r=>r.lead_underwriters||[],f:(k,d="")=>({rate:"effective_fee_pct",width:"1",threshold:"4",group:"industry",market:"코스닥"}[k]??d),fields:{industry:"업종",amount:"공모금액"},groupsFor:(rows,k)=>{const m=new Map;for(const r of rows){let label=k==="amount"?"100~300억":r.industry_group;if(!m.has(label))m.set(label,[]);m.get(label).push(r)}return [...m]}};
+vm.createContext(sandbox);vm.runInContext(helpers,sandbox);vm.runInContext(source,sandbox);
 (async()=>{
  const overview=sandbox.pptModels(0),comparison=sandbox.pptModels(1);
- assert.equal(overview.models.length,5);assert.equal(comparison.models.length,3);
- assert.equal(comparison.models[1].kind,"column");
+ assert.equal(overview.models.length,5);assert.equal(comparison.models.length,4);
+ assert.equal(comparison.models[0].kind,"line");
+ assert.equal(comparison.models[0].title,"공모금액 상한 확대에 따른 평균 변화");
  assert.equal(comparison.models[2].kind,"column");
+ assert.equal(comparison.models[3].kind,"column");
  const feeChartFns=html.slice(html.indexOf('function feeBars('),html.indexOf('function opt(',html.indexOf('function feeBars(')));
  const chartSandbox={groupsFor:sandbox.groupsFor,rates,mean,pct,fields:sandbox.fields,esc:s=>String(s)};
  vm.createContext(chartSandbox);vm.runInContext(feeChartFns,chartSandbox);
