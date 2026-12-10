@@ -86,7 +86,7 @@ function makeFiles(models,context){
  const slides=api.paginate(models),files=baseMakeFiles(models,context);
  let extra="";
  slides.forEach((model,i)=>{
-  const n=i+1,slide="ppt/slides/slide"+n+".xml",rel="ppt/slides/_rels/slide"+n+".xml",wb="ppt/embeddings/IPO_ChartData_"+n+".xlsx";
+  const n=i+1,slide="ppt/slides/slide"+n+".xml",rel="ppt/slides/_rels/slide"+n+".xml.rels",wb="ppt/embeddings/IPO_ChartData_"+n+".xlsx";
   if(!files[slide]||!files[rel])throw Error("PowerPoint slide relationship missing: "+n);
   files[slide]=files[slide].replace("</p:spTree>",frame(n)+"</p:spTree>");
   files[rel]=files[rel].replace("</Relationships>",'<Relationship Id="rId2" Type="'+R+'/chart" Target="../charts/chart'+n+'.xml"/></Relationships>');
