@@ -11,7 +11,7 @@ const helpers=html.slice(html.indexOf("const benchmarkKeys="),html.indexOf("func
 const source=html.slice(html.indexOf("function pptModels(p){"),html.indexOf("function installPptButtons(p){"));
 const histSource=html.slice(html.indexOf("function distribution("),html.indexOf("function scatter("));
 const renderedHistogram=vm.runInNewContext(histSource+';distribution([0.5,1,1.5,2,3,4.5,8],.5,null,"#009178")',{pct:n=>Number(n).toFixed(1)+"%"});
-const dimension=renderedHistogram.match(/viewBox="0 0 (\\d+) (\\d+)"/);
+const dimension=renderedHistogram.match(/viewBox="0 0 ([0-9]+) ([0-9]+)"/);
 assert(dimension&&Number(dimension[2])>=290&&Number(dimension[1])/Number(dimension[2])<3,"Fee histogram should not render as an overly flattened graphic");
 assert(renderedHistogram.includes('fill="#009178"'));
 const fixture=[
