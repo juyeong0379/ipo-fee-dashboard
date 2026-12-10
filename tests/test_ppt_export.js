@@ -61,7 +61,8 @@ vm.createContext(sandbox);vm.runInContext(helpers,sandbox);vm.runInContext(sourc
  assert(files["ppt/embeddings/IPO_ChartData_1.xlsx"].length>900);
  assert(!files["ppt/slides/slide1.xml"].includes("3.0%"),"Old shape-chart value labels must not exist behind the native chart");
  assert.equal((files["ppt/slides/slide1.xml"].match(/<p:graphicFrame>/g)||[]).length,1,"Exactly one native chart per slide");
- assert((files["ppt/slides/slide1.xml"].match(/<p:sp>/g)||[]).length<20,"Only title, context and footer shapes; no legacy axes/bars");
+ assert.equal((files["ppt/slides/slide1.xml"].match(/name="Chart shape /g)||[]).length,0,"Native chart slides must contain no background or legacy decorative rectangles");
+ assert((files["ppt/slides/slide1.xml"].match(/<p:sp>/g)||[]).length<20,"Only titles, subtitles and footer text shapes; no legacy chart axes/bars");
  assert(files["ppt/charts/chart1.xml"].includes("<c:majorGridlines>"),"Enabled grid lines must be in native chart");
  assert(!files["ppt/slides/slide1.xml"].includes("실효요율"));
  assert(files["ppt/slides/slide1.xml"].includes("코스닥 잠정 수치 포함"));
