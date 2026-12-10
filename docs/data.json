@@ -66,7 +66,8 @@
       "listed_shares_source_url": "https://markets.hankyung.com/index-info/new",
       "opening_price_source_url": "https://gaemilab.com/ipo/01705573",
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "케이뱅크",
@@ -123,7 +124,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 9000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.2
     },
     {
       "company_name": "티엠씨",
@@ -177,7 +179,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 22550,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.2
     },
     {
       "company_name": "명인제약",
@@ -231,7 +234,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 119800,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "대한조선",
@@ -288,7 +292,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 89100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.3
     },
     {
       "company_name": "달바글로벌",
@@ -342,7 +347,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 118000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.8
     },
     {
       "company_name": "씨케이솔루션",
@@ -396,7 +402,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 27550,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "서울보증보험",
@@ -451,7 +458,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 28050,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "LG씨엔에스",
@@ -515,7 +523,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 60500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.3
     },
     {
       "company_name": "엠앤씨솔루션",
@@ -572,7 +581,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 58000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "더본코리아",
@@ -627,7 +637,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 46350,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "전진건설로봇",
@@ -681,7 +692,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 27500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "산일전기",
@@ -737,7 +749,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 44900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "시프트업",
@@ -795,7 +808,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 79900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "HD현대마린솔루션",
@@ -857,7 +871,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 119900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에이피알",
@@ -913,7 +928,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 445500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "DS단석",
@@ -968,7 +984,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 370000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "동인기연",
@@ -1022,7 +1039,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 30700,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에코프로머티",
@@ -1080,7 +1098,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 43000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "두산로보틱스",
@@ -1144,7 +1163,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 59100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "넥스틸",
@@ -1198,7 +1218,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 11990,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "바이오노트",
@@ -1256,7 +1277,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 9980,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "쏘카",
@@ -1314,7 +1336,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 28000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "수산인더스트리",
@@ -1370,7 +1393,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 33000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "LG에너지솔루션",
@@ -1436,7 +1460,8 @@
       "denominator_status": "기존 분모 · 신규 기준 검증 전",
       "opening_price_krw": 597000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엠비디",
@@ -1497,7 +1522,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000253",
       "opening_price_krw": 5930,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "하나에어로",
@@ -1558,7 +1584,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000163",
       "opening_price_krw": 10130,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에이엘로봇",
@@ -1632,7 +1659,8 @@
       "mandatory_acquisition_total_krw": 1422396800,
       "opening_price_krw": 15100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "옵토닉스",
@@ -1706,7 +1734,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000504",
       "opening_price_krw": 31000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "영광와이케이엠씨",
@@ -1767,7 +1796,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103000312",
       "opening_price_krw": 16170,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "넥스아이",
@@ -1828,7 +1858,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000467",
       "opening_price_krw": 7620,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "바로팜",
@@ -1902,7 +1933,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000396",
       "opening_price_krw": 16000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "동원파츠",
@@ -1963,7 +1995,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
       "opening_price_krw": 51100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "이에스티",
@@ -2024,7 +2057,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363",
       "opening_price_krw": 15890,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "래블업",
@@ -2085,7 +2119,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334",
       "opening_price_krw": 19000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "영광",
@@ -2146,7 +2181,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000239",
       "opening_price_krw": 21350,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "인텔리빅스",
@@ -2207,7 +2243,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000360",
       "opening_price_krw": 19290,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "크리에이츠",
@@ -2268,7 +2305,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000283",
       "opening_price_krw": 12000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "티앤이코리아",
@@ -2329,7 +2367,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000158",
       "opening_price_krw": 30350,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "디티에스",
@@ -2411,7 +2450,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000308",
       "opening_price_krw": 32350,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3.2
     },
     {
       "company_name": "엠에스바이오",
@@ -2472,7 +2512,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327",
       "opening_price_krw": 16000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "엘리스",
@@ -2535,7 +2576,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447",
       "opening_price_krw": 75700,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "멜콘",
@@ -2596,7 +2638,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929000191",
       "opening_price_krw": 27400,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "브릴스",
@@ -2657,7 +2700,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916000234",
       "opening_price_krw": 61800,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "덕산넵코어스",
@@ -2718,7 +2762,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000085",
       "opening_price_krw": 27100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "빅웨이브로보틱스",
@@ -2781,7 +2826,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000379",
       "opening_price_krw": 56000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3
     },
     {
       "company_name": "글로벌테크놀로지",
@@ -2842,7 +2888,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000237",
       "opening_price_krw": 21150,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "와이즈플래닛컴퍼니",
@@ -2903,7 +2950,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000209",
       "opening_price_krw": 42750,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "네오사피엔스",
@@ -2964,7 +3012,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000307",
       "opening_price_krw": 25250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "스카이랩스",
@@ -3025,7 +3074,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825000417",
       "opening_price_krw": 8500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "해치텍",
@@ -3086,7 +3136,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000663",
       "opening_price_krw": 20500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "니어스랩",
@@ -3147,7 +3198,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000060",
       "opening_price_krw": 40500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "기도산업",
@@ -3210,7 +3262,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000682",
       "opening_price_krw": 28000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "케이앤에스아이앤씨",
@@ -3271,7 +3324,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803000165",
       "opening_price_krw": 21000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "딜리셔스",
@@ -3332,7 +3386,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000443",
       "opening_price_krw": 6000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에이치엘지노믹스",
@@ -3395,7 +3450,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000294",
       "opening_price_krw": 21500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2.5
     },
     {
       "company_name": "레메디",
@@ -3456,7 +3512,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260626000241",
       "opening_price_krw": 30750,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "레몬헬스케어",
@@ -3517,7 +3574,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623000235",
       "opening_price_krw": 16560,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "매드업",
@@ -3591,7 +3649,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260622000382",
       "opening_price_krw": 22250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "스트라드비젼",
@@ -3652,7 +3711,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000168",
       "opening_price_krw": 11020,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "져스텍",
@@ -3713,7 +3773,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260616000249",
       "opening_price_krw": 35350,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "피스피스스튜디오",
@@ -3794,7 +3855,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522000571",
       "opening_price_krw": 32000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "마키나락스",
@@ -3857,7 +3919,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260508000911",
       "opening_price_krw": 60000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2
     },
     {
       "company_name": "폴레드",
@@ -3918,7 +3981,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260430000407",
       "opening_price_krw": 20000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "코스모로보틱스",
@@ -3982,7 +4046,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260424000527",
       "opening_price_krw": 23500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 4.5
     },
     {
       "company_name": "채비",
@@ -4047,7 +4112,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000495",
       "opening_price_krw": 15250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3
     },
     {
       "company_name": "인벤테라",
@@ -4110,7 +4176,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000436",
       "opening_price_krw": 39150,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 4
     },
     {
       "company_name": "리센스메디컬",
@@ -4172,7 +4239,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000036",
       "opening_price_krw": 37600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "메쥬",
@@ -4233,7 +4301,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000313",
       "opening_price_krw": 66000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "한패스",
@@ -4296,7 +4365,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000882",
       "opening_price_krw": 37100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2.5
     },
     {
       "company_name": "아이엠바이오로직스",
@@ -4359,7 +4429,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002450",
       "opening_price_krw": 104000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 4
     },
     {
       "company_name": "카나프테라퓨틱스",
@@ -4420,7 +4491,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260304001111",
       "opening_price_krw": 68100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "액스비스",
@@ -4481,7 +4553,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002041",
       "opening_price_krw": 46000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에스팀",
@@ -4542,7 +4615,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260220001649",
       "opening_price_krw": 30650,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "덕양에너젠",
@@ -4604,7 +4678,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000297",
       "opening_price_krw": 21050,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2
     },
     {
       "company_name": "세미파이브",
@@ -4666,7 +4741,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251217000146",
       "opening_price_krw": 41700,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "리브스메드",
@@ -4728,7 +4804,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000518",
       "opening_price_krw": 66000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "삼진식품",
@@ -4789,7 +4866,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251210000477",
       "opening_price_krw": 22900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "알지노믹스",
@@ -4851,7 +4929,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000229",
       "opening_price_krw": 90000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "나라스페이스테크놀로지",
@@ -4912,7 +4991,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000544",
       "opening_price_krw": 34000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아크릴",
@@ -4973,7 +5053,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251203000194",
       "opening_price_krw": 45900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "쿼드메디슨",
@@ -5047,7 +5128,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000475",
       "opening_price_krw": 23950,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "이지스",
@@ -5121,7 +5203,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000405",
       "opening_price_krw": 32000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "페스카로",
@@ -5184,7 +5267,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251128001952",
       "opening_price_krw": 45000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 4.5
     },
     {
       "company_name": "에임드바이오",
@@ -5240,7 +5324,8 @@
       "denominator_evidence": "정정 후 주석 조건부 추가 취득금액 확인; 의무배정 실제 미달 발생 여부는 해당 추출 자료에서 확정되지 않음",
       "opening_price_krw": 44000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "아로마티카",
@@ -5301,7 +5386,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251117000056",
       "opening_price_krw": 27500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "비츠로넥스텍",
@@ -5364,7 +5450,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251110000233",
       "opening_price_krw": 12500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2
     },
     {
       "company_name": "씨엠티엑스",
@@ -5425,7 +5512,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251107000432",
       "opening_price_krw": 152000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "더핑크퐁컴퍼니",
@@ -5482,7 +5570,8 @@
       "denominator_evidence": "정정 후 주석 조건부 추가 취득금액 확인; 의무배정 실제 미달 발생 여부는 해당 추출 자료에서 확정되지 않음",
       "opening_price_krw": 58000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "그린광학",
@@ -5556,7 +5645,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105000064",
       "opening_price_krw": 54000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "세나테크놀로지",
@@ -5613,7 +5703,8 @@
       "denominator_evidence": "정정 후 주석 조건부 추가 취득금액 확인; 의무배정 실제 미달 발생 여부는 해당 추출 자료에서 확정되지 않음",
       "opening_price_krw": 122600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "큐리오시스",
@@ -5687,7 +5778,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251103000098",
       "opening_price_krw": 88000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "이노테크",
@@ -5761,7 +5853,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000268",
       "opening_price_krw": 50300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.7
     },
     {
       "company_name": "노타",
@@ -5822,7 +5915,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251022000314",
       "opening_price_krw": 22500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.4
     },
     {
       "company_name": "에스투더블유",
@@ -5883,7 +5977,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909000313",
       "opening_price_krw": 26000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "그래피",
@@ -5965,7 +6060,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000191",
       "opening_price_krw": 11600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "제이피아이헬스케어",
@@ -6039,7 +6135,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000280",
       "opening_price_krw": 28000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "한라캐스트",
@@ -6100,7 +6197,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000359",
       "opening_price_krw": 7840,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "에스엔시스",
@@ -6161,7 +6259,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250805000193",
       "opening_price_krw": 51000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "삼양컴텍",
@@ -6223,7 +6322,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000255",
       "opening_price_krw": 16010,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3.5
     },
     {
       "company_name": "지투지바이오",
@@ -6297,7 +6397,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000127",
       "opening_price_krw": 86500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이티켐",
@@ -6371,7 +6472,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000509",
       "opening_price_krw": 38800,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "프로티나",
@@ -6432,7 +6534,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250716000125",
       "opening_price_krw": 23750,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엔알비",
@@ -6495,7 +6598,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250716000293",
       "opening_price_krw": 21300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2
     },
     {
       "company_name": "뉴로핏",
@@ -6556,7 +6660,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250714000224",
       "opening_price_krw": 28600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "도우인시스",
@@ -6630,7 +6735,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250711000117",
       "opening_price_krw": 54400,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아우토크립트",
@@ -6691,7 +6797,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250701000343",
       "opening_price_krw": 31750,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "싸이닉솔루션",
@@ -6752,7 +6859,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250624000255",
       "opening_price_krw": 10080,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "뉴엔AI",
@@ -6815,7 +6923,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000288",
       "opening_price_krw": 36900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "지씨지놈",
@@ -6876,7 +6985,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250527000209",
       "opening_price_krw": 14300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "링크솔루션",
@@ -6950,7 +7060,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250526000299",
       "opening_price_krw": 30000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "키스트론",
@@ -7011,7 +7122,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250520000280",
       "opening_price_krw": 10670,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "인투셀",
@@ -7072,7 +7184,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250512000686",
       "opening_price_krw": 37100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "바이오비쥬",
@@ -7133,7 +7246,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250502000293",
       "opening_price_krw": 23000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "이뮨온시아",
@@ -7207,7 +7321,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250430001250",
       "opening_price_krw": 5600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "로킷헬스케어",
@@ -7270,7 +7385,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250422000103",
       "opening_price_krw": 16860,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "원일티엔아이",
@@ -7331,7 +7447,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250423000260",
       "opening_price_krw": 23600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "오가노이드사이언스",
@@ -7392,7 +7509,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250424000315",
       "opening_price_krw": 25400,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "나우로보틱스",
@@ -7455,7 +7573,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250422000537",
       "opening_price_krw": 17000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3
     },
     {
       "company_name": "쎄크",
@@ -7529,7 +7648,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250416000412",
       "opening_price_krw": 20200,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에이유브랜즈",
@@ -7590,7 +7710,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000213",
       "opening_price_krw": 28000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "더즌",
@@ -7651,7 +7772,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250311000714",
       "opening_price_krw": 9270,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "심플랫폼",
@@ -7725,7 +7847,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250310000115",
       "opening_price_krw": 21050,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "한텍",
@@ -7786,7 +7909,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250305000408",
       "opening_price_krw": 25000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "티엑스알로보틱스",
@@ -7851,7 +7975,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250307001078",
       "opening_price_krw": 21300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 3.5
     },
     {
       "company_name": "엠디바이스",
@@ -7912,7 +8037,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250221000431",
       "opening_price_krw": 18000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "대진첨단소재",
@@ -7975,7 +8101,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250219001498",
       "opening_price_krw": 17830,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엘케이켐",
@@ -8049,7 +8176,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000695",
       "opening_price_krw": 64300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "위너스",
@@ -8110,7 +8238,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606",
       "opening_price_krw": 23450,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "모티브링크",
@@ -8171,7 +8300,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250210000466",
       "opening_price_krw": 16500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "동국생명과학",
@@ -8234,7 +8364,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250131000480",
       "opening_price_krw": 12900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "오름테라퓨틱",
@@ -8295,7 +8426,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250203000294",
       "opening_price_krw": 21000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "동방메디컬",
@@ -8356,7 +8488,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250124000579",
       "opening_price_krw": 14730,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이에스티이",
@@ -8430,7 +8563,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250131000259",
       "opening_price_krw": 14430,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.3
     },
     {
       "company_name": "피아이이",
@@ -8491,7 +8625,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250116000121",
       "opening_price_krw": 5000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이지넷",
@@ -8552,7 +8687,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250117000291",
       "opening_price_krw": 6110,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "삼양엔씨켐",
@@ -8626,7 +8762,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250114000181",
       "opening_price_krw": 23650,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "와이즈넛",
@@ -8687,7 +8824,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250113000215",
       "opening_price_krw": 14020,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "데이원컴퍼니",
@@ -8750,7 +8888,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250114000473",
       "opening_price_krw": 10760,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아스테라시스",
@@ -8824,7 +8963,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250113000245",
       "opening_price_krw": 7770,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "미트박스",
@@ -8885,7 +9025,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250110000703",
       "opening_price_krw": 18600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "파인메딕스",
@@ -8946,7 +9087,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241213000142",
       "opening_price_krw": 25300,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "쓰리에이로직스",
@@ -9027,7 +9169,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241212000606",
       "opening_price_krw": 14060,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "온코닉테라퓨틱스",
@@ -9088,7 +9231,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241205000262",
       "opening_price_krw": 18000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "온코크로스",
@@ -9149,7 +9293,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241205000549",
       "opening_price_krw": 12650,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "벡트",
@@ -9210,7 +9355,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241203000034",
       "opening_price_krw": 9960,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "위츠",
@@ -9271,7 +9417,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241105000117",
       "opening_price_krw": 6780,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "사이냅소프트",
@@ -9332,7 +9479,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000152",
       "opening_price_krw": 21000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엠오티",
@@ -9393,7 +9541,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000087",
       "opening_price_krw": 8450,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에스켐",
@@ -9454,7 +9603,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241105000130",
       "opening_price_krw": 10730,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "쓰리빌리언",
@@ -9515,7 +9665,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241101000139",
       "opening_price_krw": 5410,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "닷밀",
@@ -9589,7 +9740,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241101000289",
       "opening_price_krw": 9520,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "노머스",
@@ -9650,7 +9802,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241101000247",
       "opening_price_krw": 21500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에어레인",
@@ -9724,7 +9877,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241023000152",
       "opening_price_krw": 16450,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "토모큐브",
@@ -9785,7 +9939,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241025000261",
       "opening_price_krw": 12250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "에이치이엠파마",
@@ -9846,7 +10001,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022000106",
       "opening_price_krw": 20500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "탑런토탈솔루션",
@@ -9920,7 +10076,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241022000128",
       "opening_price_krw": 15120,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1
     },
     {
       "company_name": "에이럭스",
@@ -9994,7 +10151,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241021000237",
       "opening_price_krw": 12460,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "성우",
@@ -10055,7 +10213,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241018000189",
       "opening_price_krw": 32000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "클로봇",
@@ -10118,7 +10277,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241015000370",
       "opening_price_krw": 12500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "웨이비스",
@@ -10179,7 +10339,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241016000084",
       "opening_price_krw": 18010,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "씨메스",
@@ -10269,7 +10430,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241011000205",
       "opening_price_krw": 35600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "한켐",
@@ -10351,7 +10513,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241002000203",
       "opening_price_krw": 32500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "루미르",
@@ -10412,7 +10575,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241008000444",
       "opening_price_krw": 14000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 0.5
     },
     {
       "company_name": "와이제이링크",
@@ -10486,7 +10650,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241007000466",
       "opening_price_krw": 12760,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 2
     },
     {
       "company_name": "인스피언",
@@ -10560,7 +10725,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241002000231",
       "opening_price_krw": 20000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "셀비온",
@@ -10634,7 +10800,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241004000196",
       "opening_price_krw": 25400,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "제닉스",
@@ -10716,7 +10883,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240913000388",
       "opening_price_krw": 59000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이언디바이스",
@@ -10790,7 +10958,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240906000321",
       "opening_price_krw": 18000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이스크림미디어",
@@ -10857,7 +11026,8 @@
       "denominator_status": "신규 산식 미확정",
       "opening_price_krw": 29700,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "이엔셀",
@@ -10918,7 +11088,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240809000231",
       "opening_price_krw": 35100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "M83",
@@ -11000,7 +11171,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240809000437",
       "opening_price_krw": 26000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "티디에스팜",
@@ -11074,7 +11246,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240808000209",
       "opening_price_krw": 27000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "넥스트바이오메디컬",
@@ -11148,7 +11321,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240806000195",
       "opening_price_krw": 27000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "케이쓰리아이",
@@ -11209,7 +11383,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240807000173",
       "opening_price_krw": 15800,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "유라클",
@@ -11270,7 +11445,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240805000135",
       "opening_price_krw": 27900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "뱅크웨어글로벌",
@@ -11331,7 +11507,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240731000209",
       "opening_price_krw": 15990,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이빔테크놀로지",
@@ -11392,7 +11569,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240723000178",
       "opening_price_krw": 10000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "피앤에스미캐닉스",
@@ -11453,7 +11631,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240719000243",
       "opening_price_krw": 30000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엑셀세라퓨틱스",
@@ -11514,7 +11693,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240702000251",
       "opening_price_krw": 12480,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "하스",
@@ -11575,7 +11755,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240621000067",
       "opening_price_krw": 27600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": 1.5
     },
     {
       "company_name": "이노스페이스",
@@ -11657,7 +11838,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240619000220",
       "opening_price_krw": 43900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에이치브이엠",
@@ -11731,7 +11913,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240618000224",
       "opening_price_krw": 28650,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "하이젠알앤엠",
@@ -11792,7 +11975,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240617000110",
       "opening_price_krw": 18000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "에스오에스랩",
@@ -11855,7 +12039,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240612000332",
       "opening_price_krw": 20850,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "씨어스테크놀로지",
@@ -11916,7 +12101,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240604000192",
       "opening_price_krw": 34450,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "라메디텍",
@@ -11977,7 +12163,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240603000259",
       "opening_price_krw": 50000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "그리드위즈",
@@ -12038,7 +12225,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240531001586",
       "opening_price_krw": 60600,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "노브랜드",
@@ -12099,7 +12287,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240510000090",
       "opening_price_krw": 31000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이씨티케이",
@@ -12160,7 +12349,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240503000443",
       "opening_price_krw": 19990,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "코칩",
@@ -12221,7 +12411,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240423000279",
       "opening_price_krw": 33000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "민테크",
@@ -12282,7 +12473,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240422000037",
       "opening_price_krw": 14900,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "디앤디파마텍",
@@ -12343,7 +12535,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240419000507",
       "opening_price_krw": 49250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "제일엠앤에스",
@@ -12404,7 +12597,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240416000398",
       "opening_price_krw": 37700,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "아이엠비디엑스",
@@ -12465,7 +12659,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240322000928",
       "opening_price_krw": 28550,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "엔젤로보틱스",
@@ -12526,7 +12721,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240313000679",
       "opening_price_krw": 50500,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "삼현",
@@ -12587,7 +12783,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240311000468",
       "opening_price_krw": 67000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "오상헬스케어",
@@ -12648,7 +12845,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240229001814",
       "opening_price_krw": 33250,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "케이엔알시스템",
@@ -12729,7 +12927,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240223002182",
       "opening_price_krw": 37000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "코셈",
@@ -12803,7 +13002,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240206000485",
       "opening_price_krw": 42000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "이에이트",
@@ -12864,7 +13064,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240206000477",
       "opening_price_krw": 26150,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "케이웨더",
@@ -12925,7 +13126,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240208000055",
       "opening_price_krw": 19920,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "스튜디오삼익",
@@ -12999,7 +13201,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240124000150",
       "opening_price_krw": 52000,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "이닉스",
@@ -13060,7 +13263,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240119000136",
       "opening_price_krw": 46550,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "포스뱅크",
@@ -13121,7 +13325,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240115000358",
       "opening_price_krw": 47550,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "현대힘스",
@@ -13182,7 +13387,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240116000199",
       "opening_price_krw": 28950,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "HB인베스트먼트",
@@ -13243,7 +13449,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240115000350",
       "opening_price_krw": 10100,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     },
     {
       "company_name": "우진엔텍",
@@ -13317,7 +13524,8 @@
       "denominator_source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240115000087",
       "opening_price_krw": 21200,
       "base_fee_source": "IPO_Data_2026-12-10.xlsx / 상장완료 / 인수수수료율(성과 제외)",
-      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved"
+      "base_fee_source_status": "user_workbook_snapshot_not_dart_approved",
+      "performance_fee_excel_limit_pct": null
     }
   ],
   "kospi_import": {
@@ -13341,5 +13549,18 @@
     "retry_count": 46,
     "denominator_verified_count": 179,
     "denominator_pending_count": 4
+  },
+  "performance_fee_excel_metadata": {
+    "source_file": "IPO_Data_2026-12-10.xlsx",
+    "sheet": "상장완료",
+    "source_column": "성과수수료(한도)",
+    "conversion": "Excel decimal ratio * 100 = percentage points",
+    "source_uploaded_by_user": true,
+    "explicit_zero_is_zero": true,
+    "empty_is_unknown": true,
+    "actual_paid_not_verified": true,
+    "matched_company_count": 76,
+    "unmatched_workbook_nonempty_count": 11,
+    "checked_at": "2026-12-11"
   }
 }
