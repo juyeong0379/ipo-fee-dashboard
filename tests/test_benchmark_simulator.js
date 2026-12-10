@@ -54,7 +54,11 @@ for(const v of ["기술성장","기술성장특례","기술평가특례","일반
 assert(html.includes('opt("track","상장트랙",unique(["일반","기술성장",...fee.map(track)]))'));
 assert(!html.includes('unique(["일반","기술특례"'),"No duplicate technology track option");
 const tableFn=html.slice(html.indexOf("function simpleFeeList("),html.indexOf("function feeList("));
-assert(tableFn.includes('"공시","업종"'),"Industry column must be at the far-right end after disclosure");
-assert(tableFn.includes('<td class="industry-last"'),"The industry data must appear in the final cell");
-assert(!tableFn.includes('r.market,r.industry_group||r.industry'),"Industry must not remain near the beginning");
+assert(tableFn.includes('"시장","업종","주요제품","트랙","바이오 구분","대표"'),"Detailed industry must be before product and bio group immediately after track");
+assert(tableFn.includes('r.market,r.industry||"미확인",r.main_products||"-",track(r),r.industry_group||"미분류"'),"Detailed industry and separate bio-group cells must use the original fields");
+assert(tableFn.includes('class="industry-detail-cell"')&&tableFn.includes('class="industry-group-cell"'),"Both industry columns must be styled separately");
+assert(!tableFn.includes('industry-last'),"Bio group must not be at the end of the table");
+const db=JSON.parse(fs.readFileSync(path.join(__dirname,"../docs/data.json"),"utf8"));
+assert.equal(db.records.length,208);
+assert(db.records.every(r=>r.industry&&r.industry_group),"All existing detailed industry and bio groups must be retained");
 console.log("PASS: original simple Custom Analysis, amount/market-cap sliders, criterion-matched companies and no manual selection");
