@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,"../docs");
 require(path.join(root,"ppt-export.js"));
 const api=globalThis.IPOPptx;
 const html=fs.readFileSync(path.join(root,"design-preview.html"),"utf8");
-assert(html.includes('src="./ppt-export.js?v=1"'));
+assert(html.includes('src="./ppt-export.js?v=2"'));
 assert(html.includes("installPptButtons(p)"));
 const source=html.slice(html.indexOf("function pptModels(p){"),html.indexOf("function installPptButtons(p){"));
 const fixture=[
@@ -17,17 +17,20 @@ const sandbox={feeRows:p=>p===0?fixture:fixture.slice(0,2),overviewMarket:"코�
 vm.createContext(sandbox);vm.runInContext(source,sandbox);
 (async()=>{
  const overview=sandbox.pptModels(0),comparison=sandbox.pptModels(1);
- assert.equal(overview.models.length,7);assert.equal(comparison.models.length,3);
- assert.equal(overview.models[0].series[0].values[0],3.575);
- assert.equal(overview.models[0].series[2].values[0],1);
+ assert.equal(overview.models.length,6);assert.equal(comparison.models.length,3);
+ assert.equal(overview.models[0].series[0].values[0],3);
+ assert.equal(overview.models[0].series.length,1);
  assert.equal(overview.models[0].counts[0],2);
  assert(overview.context.provisional);assert(comparison.context.scope.includes("코스닥"));
  const files=api.makeFiles(overview.models,overview.context);
  assert(files["ppt/presentation.xml"].includes('type="screen16x9"'));
  assert(files["ppt/slides/slide1.xml"].includes("연도별 평균 수수료율"));
- assert(files["ppt/slides/slide1.xml"].includes("3.6%"));
- assert(files["ppt/slides/slide1.xml"].includes("1.0%"));
+ assert(files["ppt/slides/slide1.xml"].includes("3.0%"));
+ assert(!files["ppt/slides/slide1.xml"].includes("실효요율"));
  assert(files["ppt/slides/slide1.xml"].includes("코스닥 잠정 수치 포함"));
+ const customized=api.makeFiles([{...overview.models[0],kind:"line",options:{min:0,max:8,grid:false,labels:false,color:"C00000",font:"Arial",fontSize:13}}],overview.context);
+ assert(customized["ppt/slides/slide1.xml"].includes("Arial"));
+ assert(customized["ppt/slides/slide1.xml"].includes("C00000"));
  const blob=api.zip(files),buf=Buffer.from(await blob.arrayBuffer());
  assert.equal(buf.readUInt32LE(0),0x04034b50);assert.equal(buf.readUInt32LE(buf.length-22),0x06054b50);
  let off=0,seen=[];
