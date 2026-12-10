@@ -53,4 +53,8 @@ assert.equal(mapped,"기술성장");
 for(const v of ["기술성장","기술성장특례","기술평가특례","일반"])assert.equal(vm.runInNewContext(actualTrack+";track({listing_track:"+JSON.stringify(v)+"})"),v==="일반"?"일반":"기술성장");
 assert(html.includes('opt("track","상장트랙",unique(["일반","기술성장",...fee.map(track)]))'));
 assert(!html.includes('unique(["일반","기술특례"'),"No duplicate technology track option");
+const tableFn=html.slice(html.indexOf("function simpleFeeList("),html.indexOf("function feeList("));
+assert(tableFn.includes('"공시","업종"'),"Industry column must be at the far-right end after disclosure");
+assert(tableFn.includes('<td class="industry-last"'),"The industry data must appear in the final cell");
+assert(!tableFn.includes('r.market,r.industry_group||r.industry'),"Industry must not remain near the beginning");
 console.log("PASS: original simple Custom Analysis, amount/market-cap sliders, criterion-matched companies and no manual selection");
