@@ -72,10 +72,11 @@ vm.createContext(sandbox);vm.runInContext(helpers,sandbox);vm.runInContext(sourc
  assert(customized["ppt/charts/chart1.xml"].includes('<c:max val="8"/>'));
  assert(customized["ppt/charts/chart1.xml"].includes('<c:min val="0"/>'));
  assert(customized["ppt/charts/chart1.xml"].includes('<c:showVal val="0"/>'));
- assert(customized["ppt/charts/chart1.xml"].includes('<c:majorGridlines><c:spPr><a:ln><a:noFill/></a:ln>'),"Grid disabled must explicitly use no-fill chart grid lines");
+ assert(!customized["ppt/charts/chart1.xml"].includes("<c:majorGridlines"),"Disabled gridlines must be absent from the native chart XML");
  assert(!customized["ppt/slides/slide1.xml"].includes("<c:majorGridlines>"),"Grid lines must not be painted as slide shapes");
  const anyColor=api.makeFiles([{...overview.models[0],options:{grid:false,color:"8F22DA",labels:true}}],overview.context);
  assert(anyColor["ppt/charts/chart1.xml"].includes('val="8F22DA"'),"Arbitrary six-digit HEX colors must survive in Office chart XML");
+ assert(!anyColor["ppt/charts/chart1.xml"].includes("<c:majorGridlines"),"Unchecked gridlines must not reappear with custom colors");
  assert(customized["ppt/charts/chart1.xml"].includes("DC231E"));
  assert(customized["ppt/charts/chart1.xml"].includes("Arial"));
  const blob=api.zip(files),buf=Buffer.from(await blob.arrayBuffer());
