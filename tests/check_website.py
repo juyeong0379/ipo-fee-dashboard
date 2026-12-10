@@ -39,6 +39,7 @@ for path in ("data.json", "review.json"):
     assert isinstance(data.get("records"), list), path
 assert (root / "ipo_master.csv").is_file()
 subprocess.run(["node", str(root.parent / "tests" / "test_selection_ui.js")], check=True)
+subprocess.run(["node", str(root.parent / "tests" / "test_benchmark_simulator.js")], check=True)
 subprocess.run(["node", "--check", str(root / "ppt-export.js")], check=True)
 subprocess.run(["node", "--check", str(root / "ppt-native-chart.js")], check=True)
 with tempfile.TemporaryDirectory() as tmp:
