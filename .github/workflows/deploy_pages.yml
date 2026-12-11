@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
-      - 'tests/check_website.py'
+      - 'tests/**'
       - '.github/workflows/deploy_pages.yml'
   workflow_dispatch:
 permissions:
