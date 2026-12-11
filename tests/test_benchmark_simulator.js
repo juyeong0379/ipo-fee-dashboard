@@ -68,8 +68,8 @@ for(const v of ["기술성장","기술성장특례","기술평가특례","일반
 assert(html.includes('opt("track","상장트랙",unique(["일반","기술성장",...fee.map(track)]))'));
 assert(!html.includes('unique(["일반","기술특례"'),"No duplicate technology track option");
 const tableFn=html.slice(html.indexOf("function simpleFeeList("),html.indexOf("function feeList("));
-assert(tableFn.includes('"시장","업종","주요제품","트랙","바이오 구분","대표"'),"Detailed industry must be before product and bio group immediately after track");
-assert(tableFn.includes('r.market,r.industry||"미확인",r.main_products||"-",track(r),r.industry_group||"미분류"'),"Detailed industry and separate bio-group cells must use the original fields");
+assert(tableFn.includes('"회사명","상장일","시장","공모금액(억)","시가총액(억)","기본 인수수수료율","성과수수료(한도)","업종","주요제품","트랙","바이오 구분","대표"'),"Requested seven key columns must come first; industry, product, track and bio group retain relative order");
+assert(tableFn.includes('r.market,amt(r.offering_amount_100m),amt(r.listing_market_cap_100m),pct(rate(r,"base_fee_pct")),perfLimit(r),r.industry||"미확인",r.main_products||"-",track(r),r.industry_group||"미분류"'),"Row values must follow the requested header order and retain the original fields");
 assert(tableFn.includes('class="industry-detail-cell"')&&tableFn.includes('class="industry-group-cell"'),"Both industry columns must be styled separately");
 assert(!tableFn.includes('industry-last'),"Bio group must not be at the end of the table");
 const db=JSON.parse(fs.readFileSync(path.join(__dirname,"../docs/data.json"),"utf8"));
@@ -81,7 +81,7 @@ assert.equal(db.records.filter(r=>r.performance_fee_excel_limit_pct!==null).leng
 assert.equal(db.records.find(r=>r.stock_code==="0175C0").performance_fee_excel_limit_pct,1);
 assert.equal(db.records.find(r=>r.stock_code==="0015M0").performance_fee_excel_limit_pct,3.2);
 assert.equal(db.records.find(r=>r.stock_code==="271160").performance_fee_excel_limit_pct,null);
-assert(tableFn.includes('"기본수수료율","성과수수료(한도)","공시"'),"Excel performance cap belongs next to basic fee");
+assert(tableFn.includes('"기본 인수수수료율","성과수수료(한도)"'),"Excel performance cap belongs next to basic fee");
 assert(tableFn.includes("performance_fee_excel_limit_pct")&&tableFn.includes('class="performance-limit"'));
 const mocks={n:v=>v==null||v===""?null:Number(v),esc:v=>String(v??""),track:r=>r.listing_track,shortRole:()=>"-",disclosureCell:()=>'<a>DART</a>',rate:r=>r.base_fee_pct,pct:v=>v==null?"-":Number(v).toFixed(1)+"%"};
 const renderTable=vm.runInNewContext(tableFn+";simpleFeeList",mocks);
@@ -92,6 +92,10 @@ assert(rendered.includes("비바이오"),"Bio/non-bio must be separate beside tr
 assert(rendered.includes("최대 1.0%"),"Performance limit must use Excel, not old DART value");
 assert.equal((rendered.match(/<th(?=[ >])/g)||[]).length,15,"15 header columns expected");
 assert.equal((rendered.match(/<td/g)||[]).length,15,"15 data columns expected");
+const renderedHeaders=[...rendered.matchAll(/<th(?:\s[^>]*)?>([^<]*)<\/th>/g)].map(m=>m[1]);
+assert.deepStrictEqual(renderedHeaders.slice(0,7),["회사명","상장일","시장","공모금액(억)","시가총액(억)","기본 인수수수료율","성과수수료(한도)"],"Rendered first seven columns must match requested order");
+const renderedCells=[...rendered.matchAll(/<td(?:\s[^>]*)?>([^<]*)<\/td>/g)].map(m=>m[1]);
+assert.deepStrictEqual(renderedCells.slice(0,7),[company.company_name,company.listing_date,company.market,Number(company.offering_amount_100m).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}),Number(company.listing_market_cap_100m).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}),mocks.pct(company.base_fee_pct),"최대 1.0%"],"Rendered values must match first seven headers");
 
 const dateFnSource=html.slice(html.indexOf("function listingDateBounds("),html.indexOf("const benchmarkKeys=",html.indexOf("function listingDateBounds(")));
 assert(dateFnSource.includes("function constrainFeeDates()"),"Calendar bounds must be based on actual IPO data");
