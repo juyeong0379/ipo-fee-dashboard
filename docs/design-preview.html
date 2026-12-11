@@ -380,9 +380,19 @@ function simpleFeeList(rows,p){const amt=v=>n(v)===null?"-":n(v).toLocaleString(
 function feeList(rows,p){return simpleFeeList(rows,p)}
 let overviewMarket="코스피";
 function overviewList(rows){return simpleFeeList(rows,0)}
+function overviewAvailableYears(){
+ return [...new Set(benchmarkPool().filter(r=>r.market===overviewMarket).map(r=>String(r.listing_date||"").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort();
+}
+function syncOverviewYearOptions(isFeeOverview){
+ const select=el("year"),previous=select.value;
+ const years=isFeeOverview?overviewAvailableYears().slice().reverse():["2026","2025","2024","2023"];
+ const allLabel=isFeeOverview?(years.length?("전체 기간 ("+years[years.length-1]+(years.length>1?"~"+years[0]:"")+")"):"전체 기간"):"최근 5개년";
+ const markup='<option value="all">'+allLabel+'</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join("");
+ if(select.innerHTML!==markup){select.innerHTML=markup;select.value=years.includes(previous)?previous:"all";}
+}
 function marketOverview(){
 const market=overviewMarket,year=el("year").value,selected=r=>r.market===market&&String(r.listing_date||"")>="2023-01-01"&&(year==="all"||String(r.listing_date).startsWith(year)),rr=fee.filter(selected),waiting=pendingKospi.filter(selected),all=[...rr,...waiting].sort((a,b)=>String(b.listing_date).localeCompare(String(a.listing_date))),isK=market==="코스피",b=rates(rr,"base_fee_pct"),e=rates(rr,"effective_fee_pct"),perf=rates(rr,"performance_fee_reflected_pct");
-const name=isK?"유가증권":"코스닥",period="2023~2026",years=(year==="all"?[2023,2024,2025,2026]:[Number(year)]).map(String);
+const name=isK?"유가증권":"코스닥",availableYears=overviewAvailableYears(),years=year==="all"?availableYears:[year],period=years.length?(years[0]+(years.length>1?"~"+years[years.length-1]:"")):"전체 기간";
 const keys=["base_fee_pct"],colors=["#009178"],names=["기본수수료율"];
 function bars(labels,sets){const series=keys.map(k=>sets.map(a=>mean(rates(a,k)))),max=Math.max(1,...series.flat().filter(v=>v!==null)),W=Math.max(340,labels.length*94+68),L=49,R=W-15,T=26,B=176,dx=(R-L)/Math.max(1,labels.length),y=v=>B-v/max*(B-T);if(!series.some(s=>s.some(v=>v!==null)))return '<div class="empty">확인된 요율 데이터가 없습니다.</div>';let out='<div class="overview-chart"><svg viewBox="0 0 '+W+' 225" style="width:100%;height:auto;max-width:100%" role="img" aria-label="구간별 평균 수수료율">';
 for(let i=0;i<5;i++){let v=max*i/4;out+='<line x1="'+L+'" x2="'+R+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#DCE5E1" stroke-dasharray="3 5"/><text x="41" y="'+(y(v)+3)+'" text-anchor="end" font-size="10" fill="#52665E">'+pct(v)+'</text>'}
@@ -538,7 +548,7 @@ function pptModels(p){
   models.push({title,subtitle:nameOf(kind)+" · 확인 표본 단순평균",kind:"column",unit:"%",labels:list.map(x=>x.label),counts:list.map(x=>x.count),series:[{name:nameOf(kind),values:list.map(x=>x.v)}]});
  }
  if(p===0){
-  const isK=overviewMarket==="코스피",year=el("year").value,years=(year==="all"?[2023,2024,2025,2026]:[Number(year)]).map(String);
+  const isK=overviewMarket==="코스피",year=el("year").value,years=year==="all"?overviewAvailableYears():[year];
   const amountBounds=isK?[500,1000,3000,5000]:[100,300,500,1000],amountLabels=isK?["500억 미만","500~1,000억","1,000~3,000억","3,000~5,000억","5,000억 이상"]:["100억 미만","100~300억","300~500억","500~1,000억","1,000억 이상"],capBounds=isK?[3000,5000,10000,30000]:[1000,3000,5000,10000],capLabels=isK?["3,000억 미만","3,000~5,000억","5,000억~1조","1~3조","3조 이상"]:["1,000억 미만","1,000~3,000억","3,000~5,000억","5,000억~1조","1조 이상"];
   function bucketSets(k,bounds,labels){return labels.map((_,i)=>rr.filter(r=>{const v=n(r[k]);return v!==null&&v>=(i===0?0:bounds[i-1])&&(i===bounds.length||v<bounds[i])}))}
   groupModel("공모금액별 평균 수수료율","공모금액 구간별 · 하한 이상, 상한 미만",amountLabels,bucketSets("offering_amount_100m",amountBounds,amountLabels));
@@ -582,6 +592,6 @@ function installPptButtons(p){
  }
 }
 
-function render(){nav();let [g,s,p]=state,group=groups[g],section=group.sections[s],title=section.pages[p];el("crumb").textContent=group.name+" / "+title;el("eyebrow").textContent=(section.name||group.name).toUpperCase();el("title").textContent=title;el("desc").textContent=["하나증권 IPO 수행 역량 및 공모 성과","국내 IPO 시장 통계 및 과거 사례 비교","공시 기반 수수료 벤치마크"][g];el("globalFilters").hidden=g===2&&p===1;el("market").hidden=g===2&&p===0;el("updated").textContent=g!==2?"최종 데이터 업데이트 · 미연결 (시안)":feeStatus==="ok"?"최종 업데이트 · "+(feeDate||"-"):feeStatus==="loading"?"최종 업데이트 · 확인 중":"최종 업데이트 · 조회 실패";el("content").className=g===2?"fee-theme":"";el("content").innerHTML=g===2?feePage(p):demoPage(g,s,p);if(g===2){feeEvents(p);installPptButtons(p)}}
+function render(){nav();let [g,s,p]=state,group=groups[g],section=group.sections[s],title=section.pages[p];el("crumb").textContent=group.name+" / "+title;el("eyebrow").textContent=(section.name||group.name).toUpperCase();el("title").textContent=title;el("desc").textContent=["하나증권 IPO 수행 역량 및 공모 성과","국내 IPO 시장 통계 및 과거 사례 비교","공시 기반 수수료 벤치마크"][g];syncOverviewYearOptions(g===2&&p===0);el("globalFilters").hidden=g===2&&p===1;el("market").hidden=g===2&&p===0;el("updated").textContent=g!==2?"최종 데이터 업데이트 · 미연결 (시안)":feeStatus==="ok"?"최종 업데이트 · "+(feeDate||"-"):feeStatus==="loading"?"최종 업데이트 · 확인 중":"최종 업데이트 · 조회 실패";el("content").className=g===2?"fee-theme":"";el("content").innerHTML=g===2?feePage(p):demoPage(g,s,p);if(g===2){feeEvents(p);installPptButtons(p)}}
 const hash=location.hash.slice(1).split("-").map(Number);if(hash.length===3&&groups[hash[0]]?.sections[hash[1]]?.pages[hash[2]])state=hash;render();fetch("./data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{fee=(d.records||[]).filter(r=>["verified","manual_verified","spreadsheet_checked","review_provisional"].includes(r.verification_status));pendingKospi=(d.records||[]).filter(r=>r.verification_status==="needs_review");feeDate=d.updated_at?String(d.updated_at).replace("T"," ").slice(0,16)+" KST":"";feeStatus="ok";render()}).catch(()=>{feeStatus="error";render()});
 </script></body></html>
